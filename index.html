@@ -1,1253 +1,1136 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Primario y Metadatos Locales -->
-    <title>Club Auka | Fit Kid Madrid — Entrenar es Aprender</title>
-    <meta name="description" content="Club deportivo de Fit Kid en Madrid. Formación corporal con estructura, progresión y propósito: gimnasia rítmica, artística, acrobacia y baile. Solicita tu clase de prueba.">
-    <meta name="keywords" content="Club Auka, Fit Kid Madrid, clases Fit Kid Madrid, Marianela Fit Kid, gimnasia rítmica y acrobática Madrid, extraescolares niñas Madrid, Core Gym Madrid">
-    <meta name="author" content="Club Auka - Fit Kid Madrid">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.clubauka.es/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- Open Graph / WhatsApp / Redes Sociales -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.clubauka.es/">
-    <meta property="og:title" content="Club Auka | Fit Kid Madrid — Entrenar es Aprender">
-    <meta property="og:description" content="Formación corporal con estructura, progresión y propósito en Madrid.">
-    <meta property="og:image" content="https://static.wixstatic.com/media/b27f5e_fa5faac4dae4471987a7ee47ec2bdb92~mv2.png">
-    <meta property="og:locale" content="es_ES">
+<!-- ============================================================
+     CLUB AUKA · GUÍA RÁPIDA DE EDICIÓN
+     ------------------------------------------------------------
+     SLIDES DEL HERO  → busca "SLIDES DEL HERO" en el <body>.
+     COLORES Y FUENTES → bloque ":root" al inicio de <style>.
+     CSS     → <style>, ordenado por secciones (índice arriba).
+     JAVASCRIPT → <script> al final del archivo.
+     ============================================================ -->
 
-    <!-- Favicon Inline SVG -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111111'/><path d='M50 18 L24 82 H35 L41 66 H59 L65 82 H76 L50 18 Z M44 56 L50 38 L56 56 H44 Z' fill='white'/><path d='M48 53 C60 51 72 41 85 40 C73 46 61 57 50 58 Z' fill='%23B82D65'/></svg>">
+<title>Club Auka | Fit Kid Madrid — Entrenar es Aprender</title>
+<meta name="description" content="Club deportivo de Fit Kid en Madrid. Formación corporal con estructura, progresión y propósito: gimnasia rítmica, artística, acrobacia y baile. Solicita tu clase de prueba.">
+<meta name="keywords" content="Club Auka, Fit Kid Madrid, clases Fit Kid Madrid, Marianela Fit Kid, gimnasia rítmica y acrobática Madrid, extraescolares niñas Madrid, Core Gym Madrid">
+<meta name="author" content="Club Auka - Fit Kid Madrid">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#140d11">
+<link rel="canonical" href="https://www.clubauka.es/">
 
-    <!-- Google Fonts: Instrument Serif (Regular & Italic) + Inter (Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.clubauka.es/">
+<meta property="og:title" content="Club Auka | Fit Kid Madrid — Entrenar es Aprender">
+<meta property="og:description" content="Formación corporal con estructura, progresión y propósito en Madrid.">
+<meta property="og:image" content="https://static.wixstatic.com/media/b27f5e_fa5faac4dae4471987a7ee47ec2bdb92~mv2.png">
+<meta property="og:locale" content="es_ES">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['"Instrument Serif"', 'serif'],
-                    },
-                    colors: {
-                        auka: {
-                            magenta: '#B82D65',
-                            magentaSoft: '#D14D83',
-                            black: '#111111',
-                            obsidian: '#181818',
-                            paper: '#F7F7F5',
-                            mist: '#A3A3A3'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23140d11'/><path d='M50 18 L24 82 H35 L41 66 H59 L65 82 H76 L50 18 Z M44 56 L50 38 L56 56 H44 Z' fill='white'/><path d='M48 53 C60 51 72 41 85 40 C73 46 61 57 50 58 Z' fill='%23B82D65'/></svg>">
 
-    <style>
-        body {
-            background-color: #111111;
-            color: #F7F7F5;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
 
-        /* Tratamiento editorial en blanco y negro de alto contraste */
-        .bw-editorial {
-            filter: grayscale(100%) contrast(116%) brightness(92%);
-            transition: filter 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .group:hover .bw-editorial {
-            filter: grayscale(100%) contrast(124%) brightness(100%);
-            transform: scale(1.03);
-        }
+<style>
+/* ============================================================
+   ÍNDICE
+   1. Variables           7. Disciplina (texto + scroll lateral)
+   2. Base                8. Marca AUKA (ventana que crece)
+   3. Botones y enlaces   9. Filosofía
+   4. Cabecera y menú    10. Programas (tarjetas apiladas)
+   5. Hero / slides      11. Comunidad y testimonio
+   6. Cinta              12. Contacto, pie, WhatsApp
+                         13. Reveals, móvil y accesibilidad
+   ============================================================ */
 
-        /* Hero Slider: Efecto Zoom In sincronizado exactamente con los 7s de transición */
-        .hero-slide {
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s;
-            z-index: 0;
-        }
-        .hero-slide.is-active {
-            opacity: 1;
-            visibility: visible;
-            z-index: 1;
-        }
-        .hero-slide.is-leaving {
-            opacity: 0;
-            visibility: visible;
-            z-index: 0;
-        }
-        .hero-slide-img {
-            filter: grayscale(100%) contrast(118%) brightness(78%);
-            transform: scale(1);
-            will-change: transform;
-        }
-        .hero-slide.is-active .hero-slide-img,
-        .hero-slide.is-leaving .hero-slide-img {
-            animation: heroSyncZoom 8.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-        }
-        @keyframes heroSyncZoom {
-            0% {
-                transform: scale(1);
-            }
-            100% {
-                transform: scale(1.06);
-            }
-        }
+/* 1. VARIABLES ------------------------------------------------ */
+:root {
+  --tinta: #140d11;
+  --tinta-2: #231820;
+  --hueso: #f1eeec;
+  --magenta: #b82d65;
+  --magenta-claro: #f06aa4;
+  --ciruela: #430f29;
+  --rosa: #eccbd9;
 
-        /* Reveal editorial por línea de texto (Masked Line-by-Line Reveal) */
-        .hero-copy {
-            display: none;
-        }
-        .hero-copy.is-active {
-            display: flex;
-        }
-        .line-mask {
-            display: block;
-            overflow: hidden;
-            padding-bottom: 0.06em;
-        }
-        .line-inner {
-            display: block;
-            opacity: 0;
-            transform: translateY(105%);
-        }
-        .hero-copy.is-active .line-inner {
-            animation: lineRevealUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            animation-delay: var(--delay, 0.1s);
-        }
-        @keyframes lineRevealUp {
-            0% {
-                opacity: 0;
-                transform: translateY(105%);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
 
-        /* LIQUID GLASS REAL: Tinte negro ahumado para legibilidad + mayor distorsión refractiva */
-        .liquid-glass-nav {
-            background: linear-gradient(
-                180deg,
-                rgba(10, 10, 12, 0.78) 0%,
-                rgba(14, 14, 16, 0.68) 55%,
-                rgba(10, 10, 12, 0.76) 100%
-            );
-            backdrop-filter: url(#liquid-lens-nav) blur(7px) contrast(116%) brightness(92%);
-            -webkit-backdrop-filter: blur(16px) saturate(140%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow:
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
-                inset 0 -1px 1px 0 rgba(255, 255, 255, 0.14),
-                0 18px 42px -10px rgba(0, 0, 0, 0.85);
-        }
+  --margen: clamp(1.25rem, 4vw, 4rem);
+  --seccion: clamp(6rem, 14vw, 13rem);
+  --cabecera: 5.5rem;
+  --curva: cubic-bezier(.16, 1, .3, 1);
+  --corte: cubic-bezier(.76, 0, .18, 1);
+}
 
-        /* Botones Liquid Glass con Lente de Agua y Reflejo Especular al Cursor */
-        .liquid-glass-btn {
-            --mx: 50%;
-            --my: 50%;
-            position: relative;
-            background:
-                radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 65%),
-                linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0.12) 100%);
-            backdrop-filter: url(#liquid-lens-btn) blur(4px) contrast(112%);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.34);
-            box-shadow:
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-                inset 0 -2px 3px rgba(0, 0, 0, 0.45),
-                inset 2px 0 2px rgba(255, 255, 255, 0.15),
-                inset -2px 0 2px rgba(255, 255, 255, 0.15),
-                0 14px 32px -8px rgba(0, 0, 0, 0.68);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-            overflow: hidden;
-        }
+/* 2. BASE ----------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--tinta);
+  color: var(--hueso);
+  font: 400 1rem/1.65 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+::selection { background: var(--magenta); color: #fff; }
+:focus-visible { outline: 2px solid var(--magenta-claro); outline-offset: 3px; }
+section[id] { scroll-margin-top: 0; }
 
-        .liquid-glass-btn::after {
-            content: '';
-            position: absolute;
-            inset: 1px;
-            border-radius: inherit;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%);
-            pointer-events: none;
-        }
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.contenedor { width: 100%; padding-inline: var(--margen); }
 
-        .liquid-glass-btn:hover {
-            border-color: rgba(255, 255, 255, 0.65);
-            box-shadow:
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
-                inset 0 -2px 4px rgba(184, 45, 101, 0.35),
-                0 18px 38px -6px rgba(184, 45, 101, 0.32);
-            transform: translateY(-2px) scale(1.015);
-        }
+.titulo {
+  font-size: clamp(2.4rem, 7vw, 7.5rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: .94;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.cursiva { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.entradilla { max-width: 34rem; font-size: clamp(1rem, 1.25vw, 1.2rem); }
 
-        /* Botón Liquid Glass sobre fondo claro (blanco hueso) */
-        .liquid-glass-btn-light {
-            --mx: 50%;
-            --my: 50%;
-            position: relative;
-            background:
-                radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 65%),
-                linear-gradient(145deg, rgba(24, 24, 24, 0.84) 0%, rgba(17, 17, 17, 0.68) 50%, rgba(32, 32, 32, 0.82) 100%);
-            backdrop-filter: url(#liquid-lens-btn) blur(4px) contrast(110%);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #F7F7F5;
-            box-shadow:
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
-                inset 0 -2px 3px rgba(0, 0, 0, 0.55),
-                0 14px 30px -8px rgba(0, 0, 0, 0.35);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
-            overflow: hidden;
-        }
+/* Fotografías: blanco y negro que recupera contraste al pasar el cursor */
+.foto { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--ciruela), var(--tinta-2)); }
+.foto img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.12);
+}
 
-        .liquid-glass-btn-light:hover {
-            background:
-                radial-gradient(120px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 65%),
-                linear-gradient(145deg, rgba(184, 45, 101, 0.9) 0%, rgba(17, 17, 17, 0.88) 100%);
-            transform: translateY(-2px) scale(1.015);
-        }
+/* 3. BOTONES Y ENLACES ---------------------------------------- */
+.btn {
+  --fondo: var(--hueso);
+  --texto: var(--tinta);
+  --fondo-hover: var(--magenta);
+  --texto-hover: #fff;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.5rem; padding: 0 2rem;
+  background: var(--fondo); color: var(--texto);
+  border: 1px solid var(--fondo);
+  font-weight: 600; font-size: .95rem; letter-spacing: .005em;
+  cursor: pointer;
+  transition: color .45s var(--curva), border-color .45s var(--curva);
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--fondo-hover);
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform .55s var(--corte);
+}
+.btn:hover, .btn:focus-visible { color: var(--texto-hover); border-color: var(--fondo-hover); }
+.btn:hover::before, .btn:focus-visible::before { transform: scaleY(1); }
+.btn--magenta { --fondo: var(--magenta); --texto: #fff; --fondo-hover: var(--hueso); --texto-hover: var(--tinta); }
+.btn--oscuro  { --fondo: var(--tinta); --texto: var(--hueso); }
+.btn--bloque  { width: 100%; }
 
-        /* Línea editorial fina */
-        .editorial-hairline {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
-        }
-    </style>
+/* El texto del botón "rueda" al pasar el cursor (lo prepara el JS) */
+.rueda { display: block; overflow: hidden; height: 1.5em; line-height: 1.5em; }
+.rueda > span { display: block; transition: transform .5s var(--corte); }
+.rueda > span::after { content: attr(data-texto); display: block; }
+a:hover .rueda > span, button:hover .rueda > span, a.rueda:hover > span { transform: translateY(-1.5em); }
 
-    <!-- Datos Estructurados Schema.org (JSON-LD) para SEO Local en Madrid -->
-    <script type="application/ld+json">
+.enlace {
+  display: inline-block; padding-block: .35rem; font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size .4s var(--curva), color .3s;
+}
+.enlace:hover { background-size: 30% 1px; }
+
+/* 4. CABECERA Y MENÚ ------------------------------------------ */
+.cabecera {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  height: var(--cabecera);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding-inline: var(--margen);
+  transition: transform .6s var(--curva), background-color .4s;
+}
+.cabecera.es-solida { background: rgb(20 13 17 / .86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.cabecera.es-oculta { transform: translateY(-100%); }
+.logo { display: flex; align-items: center; }
+.logo img { height: 3.25rem; width: auto; }
+.logo__texto { font-weight: 900; font-stretch: 125%; font-size: 1.5rem; letter-spacing: -.02em; }
+.nav { display: flex; gap: 2.25rem; font-size: .92rem; font-weight: 500; }
+.cabecera .btn { min-height: 2.9rem; padding-inline: 1.4rem; }
+.cabecera__menu { display: none; min-height: 2.75rem; font-weight: 600; }
+
+.menu {
+  position: fixed; inset: 0; z-index: 45;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: .25rem;
+  padding: calc(var(--cabecera) + 1rem) var(--margen) 2rem;
+  background: var(--ciruela); overflow-y: auto;
+  clip-path: inset(0 0 100% 0); visibility: hidden;
+  transition: clip-path .7s var(--corte), visibility 0s .7s;
+}
+.menu.es-abierto { clip-path: inset(0); visibility: visible; transition: clip-path .7s var(--corte); }
+.menu a:not(.btn) {
+  font-size: clamp(2.2rem, 11vw, 4.5rem); font-weight: 800; font-stretch: 85%;
+  line-height: 1.12; text-transform: uppercase;
+}
+.menu .btn { margin-top: 1.5rem; flex-shrink: 0; }
+
+/* 5. HERO / SLIDES -------------------------------------------- */
+.hero {
+  --p: 0;
+  position: relative;
+  height: 100vh; height: 100svh; min-height: 38rem;
+  overflow: hidden; touch-action: pan-y;
+}
+.hero__escena {
+  position: absolute; inset: 0;
+  /* al hacer scroll, la escena se recoge en un marco */
+  clip-path: inset(calc(var(--p) * 7%) calc(var(--p) * 5%));
+}
+.slide {
+  position: absolute; inset: 0;
+  visibility: hidden; clip-path: inset(0 0 0 100%);
+  transition: visibility 0s 1.2s;
+}
+.slide.es-saliente { visibility: visible; clip-path: inset(0); z-index: 1; }
+.slide.es-activa {
+  visibility: visible; clip-path: inset(0); z-index: 2;
+  transition: clip-path 1.15s var(--corte);
+}
+.slide__foto { position: absolute; inset: 0; transform: translateY(calc(var(--p) * 14%)); }
+.slide__foto img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.15) brightness(.72);
+  transform: scale(1.18);
+  transition: transform 1.6s var(--curva);
+}
+.slide.es-activa img, .slide.es-saliente img { transform: scale(1.02); transition: transform 8s cubic-bezier(.1, .6, .3, 1); }
+.slide::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgb(20 13 17 / .55), transparent 28%, transparent 40%, rgb(20 13 17 / .92));
+}
+.slide__contenido {
+  position: absolute; z-index: 1; left: var(--margen); right: var(--margen); bottom: 8.5rem;
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.5rem 3rem;
+  transform: translateY(calc(var(--p) * -18vh));
+  opacity: calc(1 - var(--p) * 1.15);
+}
+.slide__titulo {
+  grid-column: 1 / -1;
+  font-size: clamp(2.5rem, 9vw, 10.5rem);
+  font-weight: 850; line-height: .9; letter-spacing: -.03em; text-transform: uppercase;
+}
+.slide__texto { max-width: 30rem; font-size: clamp(1rem, 1.2vw, 1.15rem); }
+.slide__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+/* Firma visual: las líneas del título "se estiran" al entrar */
+.slide__titulo .linea { display: block; overflow: hidden; padding-block: .1em .02em; margin-top: -.1em; }
+.slide__titulo .linea > span { display: block; transform: translateY(115%); font-stretch: 62%; }
+.slide__titulo .linea:nth-child(even) { color: var(--rosa); }
+.slide__texto, .slide__acciones { opacity: 0; transform: translateY(1.5rem); }
+.slide.es-activa .linea > span {
+  transform: none; font-stretch: 112%;
+  transition: transform 1.1s var(--curva), font-stretch 1.8s var(--curva);
+  transition-delay: calc(.35s + var(--i) * .12s);
+}
+.slide.es-activa :is(.slide__texto, .slide__acciones) {
+  opacity: 1; transform: none;
+  transition: opacity .9s .75s, transform .9s .75s var(--curva);
+}
+.slide.es-saliente .linea > span { transform: none; font-stretch: 112%; }
+
+/* Controles: se generan solos a partir de las slides */
+.hero__controles {
+  position: absolute; z-index: 5; left: var(--margen); right: var(--margen); bottom: 1.75rem;
+  display: flex; align-items: flex-end; gap: clamp(.5rem, 2vw, 2rem);
+  padding-right: 11rem;
+  opacity: calc(1 - var(--p) * 2);
+}
+.hero__pestanas { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .75rem; }
+.pestana { text-align: left; padding-top: 1rem; position: relative; font-size: .9rem; font-weight: 500; min-width: 0; min-height: 2.75rem; opacity: .6; transition: opacity .3s; }
+.pestana:hover, .pestana[aria-current="true"] { opacity: 1; }
+.pestana span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pestana::before, .pestana::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: rgb(241 238 236 / .28); }
+.pestana::after { background: var(--hueso); transform: scaleX(0); transform-origin: left; }
+.pestana[aria-current="true"]::after { animation: progreso var(--duracion) linear forwards; }
+.hero.en-pausa .pestana::after { animation-play-state: paused; }
+@keyframes progreso { to { transform: scaleX(1); } }
+.hero__pausa { font-size: .9rem; font-weight: 500; min-height: 2.75rem; min-width: 4.5rem; text-align: right; }
+
+/* 6. CINTA ---------------------------------------------------- */
+.cinta { overflow: hidden; background: var(--magenta); color: #fff; padding-block: 1.1rem; }
+.cinta__pista { display: flex; width: max-content; will-change: transform; }
+.cinta__grupo { display: flex; align-items: center; }
+.cinta__grupo span { padding-inline: 1.5rem; font-size: clamp(1.8rem, 4.5vw, 4rem); font-weight: 800; font-stretch: 125%; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
+.cinta__grupo span:nth-child(even) { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: normal; text-transform: none; }
+
+/* 7. DISCIPLINA ----------------------------------------------- */
+.claro { background: var(--hueso); color: var(--tinta); }
+.disciplina { padding-block: var(--seccion); }
+.disciplina .titulo { max-width: 14ch; margin-bottom: clamp(3rem, 8vw, 7rem); }
+.manifiesto {
+  max-width: 22ch; margin-left: auto;
+  font-size: clamp(1.9rem, 4.6vw, 4.8rem); font-weight: 500; line-height: 1.12; letter-spacing: -.02em;
+}
+.manifiesto .palabra { opacity: .13; transition: opacity .25s linear; }
+.manifiesto .palabra.es-leida { opacity: 1; }
+.disciplina .entradilla { margin: 3rem 0 0 auto; }
+
+.pilares { --p: 0; background: var(--hueso); color: var(--tinta); }
+.pilares__pista { display: flex; gap: clamp(1rem, 2vw, 2rem); padding-inline: var(--margen); }
+.pilar { display: flex; flex-direction: column; gap: 1.25rem; }
+.pilar .foto { flex: 1; min-height: 0; }
+.pilar .foto img { transform: scale(1.15) translateX(calc((var(--p) - .5) * 7%)); }
+.pilar h3 { font-size: clamp(1.8rem, 3.4vw, 3.4rem); font-weight: 800; font-stretch: 105%; line-height: 1; text-transform: uppercase; letter-spacing: -.02em; }
+.pilar p { max-width: 30rem; }
+
+/* escritorio: la sección se fija y avanza en horizontal */
+.pilares.es-horizontal { height: calc(100vh + var(--recorrido)); }
+.pilares.es-horizontal .pilares__fijo { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
+.pilares.es-horizontal .pilares__pista { width: max-content; height: min(82vh, 52rem); transform: translate3d(calc(var(--p) * var(--recorrido) * -1), 0, 0); }
+.pilares.es-horizontal .pilar { width: min(44vw, 46rem); }
+.pilares.es-horizontal .pilar:nth-child(even) { flex-direction: column-reverse; width: min(34vw, 36rem); }
+.pilares:not(.es-horizontal) { padding-bottom: var(--seccion); }
+.pilares:not(.es-horizontal) .pilares__pista { flex-direction: column; gap: 4rem; }
+.pilares:not(.es-horizontal) .pilar .foto { flex: none; aspect-ratio: 4 / 5; max-height: 80vh; }
+
+/* 8. MARCA AUKA ----------------------------------------------- */
+.marca { --p: 0; height: 260vh; }
+.marca__fijo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.marca__ventana {
+  position: absolute; inset: 0;
+  --abrir: clamp(0, calc(var(--p) * 1.6), 1);
+  clip-path: inset(calc((1 - var(--abrir)) * 30%) calc((1 - var(--abrir)) * 37%));
+}
+.marca__ventana img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(.55); transform: scale(calc(1.45 - var(--p) * .4)); }
+.marca__palabra {
+  position: relative; display: flex; gap: calc(var(--p) * 9vw);
+  font-size: 19vw; font-weight: 900; font-stretch: calc(70% + var(--p) * 55%);
+  line-height: 1; letter-spacing: -.03em; mix-blend-mode: difference; color: #fff;
+}
+.marca__significado {
+  position: absolute; left: var(--margen); right: var(--margen); bottom: 8vh; text-align: center;
+  --ver: clamp(0, calc((var(--p) - .55) * 4), 1);
+  opacity: var(--ver); transform: translateY(calc((1 - var(--ver)) * 3rem));
+}
+.marca__significado strong { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(2.5rem, 6vw, 6rem); line-height: 1.05; margin-bottom: 1rem; }
+.marca__significado p { max-width: 36rem; margin-inline: auto; }
+
+/* 9. FILOSOFÍA ------------------------------------------------ */
+.filosofia { padding-block: var(--seccion); }
+.filosofia .titulo { margin-bottom: clamp(3rem, 7vw, 6rem); }
+.filosofia__rejilla { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 7vw, 8rem); }
+.visor { position: sticky; top: 12vh; height: 76vh; }
+.visor .foto { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path .9s var(--corte); }
+.visor .foto.es-vista { clip-path: inset(0); }
+.visor .foto img { transform: scale(1.15); transition: transform 1.4s var(--curva); }
+.visor .foto.es-vista img { transform: none; }
+.visor__frase { position: absolute; z-index: 5; left: 1.5rem; right: 1.5rem; bottom: 1.25rem; font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.2; text-shadow: 0 2px 20px #000; }
+.razon { min-height: 38vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid rgb(241 238 236 / .16); padding-block: 2.5rem; opacity: .28; transition: opacity .5s; }
+.razon.es-actual { opacity: 1; }
+.razon h3 { font-size: clamp(1.8rem, 3.6vw, 3.6rem); font-weight: 750; line-height: 1.04; letter-spacing: -.02em; margin-bottom: 1.25rem; font-stretch: 80%; transition: font-stretch .8s var(--curva), color .5s; }
+.razon.es-actual h3 { font-stretch: 108%; color: var(--magenta-claro); }
+.razon p { max-width: 32rem; font-size: 1.1rem; }
+
+/* 10. PROGRAMAS ----------------------------------------------- */
+.programas { padding-block: var(--seccion); }
+.programas__cabeza { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: clamp(3rem, 7vw, 6rem); }
+.programa {
+  --s: 0;
+  position: sticky; top: calc(6.5rem + var(--orden) * 1.5rem);
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: min(70vh, 44rem); margin-bottom: 12vh;
+  background: #fff; color: var(--tinta);
+  transform: scale(calc(1 - var(--s) * .07)); transform-origin: top center;
+  filter: brightness(calc(1 - var(--s) * .22));
+}
+.programa:last-child { margin-bottom: 0; }
+.programa--magenta { background: var(--magenta); color: #fff; }
+.programa--oscuro  { background: var(--tinta); color: var(--hueso); }
+.programa__info { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2rem; padding: clamp(1.5rem, 4vw, 4rem); }
+.programa__nivel { font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.2; }
+.programa h3 { font-size: clamp(2.2rem, 5vw, 5rem); font-weight: 850; font-stretch: 100%; line-height: .94; letter-spacing: -.025em; text-transform: uppercase; margin-block: .75rem 1.5rem; }
+.programa p { max-width: 32rem; }
+.programa ul { width: 100%; }
+.programa li { padding-block: .7rem; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-weight: 500; }
+.programa .foto { min-height: 18rem; }
+.programa .foto img { position: absolute; inset: 0; transition: transform 1.2s var(--curva); }
+.programa:hover .foto img { transform: scale(1.05); }
+
+/* 11. COMUNIDAD Y TESTIMONIO ---------------------------------- */
+.comunidad { padding-block: var(--seccion); overflow: hidden; }
+.comunidad__cabeza { display: grid; gap: 2rem; margin-bottom: clamp(3rem, 8vw, 7rem); }
+.mosaico { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1rem, 2vw, 2rem); align-items: start; }
+.mosaico figure { --p: .5; transform: translateY(calc((.5 - var(--p)) * var(--velocidad, 10rem))); }
+.mosaico figure:nth-child(1) { grid-column: 1 / 8; --velocidad: 5rem; }
+.mosaico figure:nth-child(2) { grid-column: 9 / 13; margin-top: 12rem; --velocidad: 18rem; }
+.mosaico figure:nth-child(3) { grid-column: 2 / 6; margin-top: 2rem; --velocidad: 13rem; }
+.mosaico figure:nth-child(4) { grid-column: 7 / 13; margin-top: 10rem; --velocidad: 7rem; }
+.mosaico .foto { aspect-ratio: 4 / 5; }
+.mosaico figure:nth-child(1) .foto, .mosaico figure:nth-child(4) .foto { aspect-ratio: 5 / 4; }
+.mosaico figcaption { padding-top: 1rem; }
+.mosaico figcaption strong { display: block; font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 750; text-transform: uppercase; line-height: 1.15; }
+
+.testimonio { background: var(--rosa); color: var(--ciruela); padding-block: var(--seccion); text-align: center; }
+.testimonio blockquote p { max-width: 24ch; margin-inline: auto; font-family: var(--serif); font-style: italic; font-size: clamp(2.2rem, 5.4vw, 5.8rem); line-height: 1.1; }
+.testimonio .palabra { opacity: .15; transition: opacity .25s linear; }
+.testimonio .palabra.es-leida { opacity: 1; }
+.testimonio footer { margin-top: 2.5rem; font-weight: 600; }
+
+/* 12. CONTACTO, PIE Y WHATSAPP -------------------------------- */
+.contacto { padding-block: var(--seccion); }
+.contacto__rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 8rem); margin-top: clamp(3rem, 6vw, 5rem); }
+.datos { margin-top: 3rem; }
+.datos li { padding-block: 1.25rem; border-top: 1px solid rgb(20 13 17 / .18); }
+.datos small { display: block; font-size: .9rem; }
+.datos a, .datos strong { font-size: clamp(1.35rem, 2.6vw, 2.4rem); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.datos a:hover { color: var(--magenta); }
+
+.formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; align-content: start; }
+.campo { display: flex; flex-direction: column; gap: .25rem; }
+.campo--ancho, .formulario .btn { grid-column: 1 / -1; }
+.campo label { font-weight: 600; font-size: .95rem; }
+.campo :is(input, select, textarea) {
+  width: 100%; min-height: 3.25rem; padding: .75rem 0;
+  background: transparent; border: 0; border-bottom: 1px solid rgb(20 13 17 / .4); border-radius: 0;
+  font-size: 1.1rem; transition: border-color .3s, box-shadow .3s;
+}
+.campo :is(input, select, textarea):focus { outline: 0; border-color: var(--magenta); box-shadow: 0 2px 0 var(--magenta); }
+.campo textarea { resize: vertical; }
+.aviso { margin-top: 2rem; padding: 1.5rem; background: var(--tinta); color: var(--hueso); }
+.aviso a { text-decoration: underline; }
+
+.pie { padding-top: 5rem; overflow: hidden; }
+.pie__datos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2.5rem; padding-bottom: 2rem; }
+.pie__palabra { --p: 0; display: block; text-align: center; white-space: nowrap; font-size: 11vw; font-weight: 900; font-stretch: calc(65% + var(--p) * 60%); line-height: .9; letter-spacing: -.035em; text-transform: uppercase; color: var(--magenta); padding-block: .1em; }
+.pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.5rem 6rem; border-top: 1px solid rgb(241 238 236 / .16); font-size: .9rem; }
+
+.whatsapp { position: fixed; z-index: 40; right: var(--margen); bottom: 1.75rem; }
+.whatsapp.btn { min-height: 2.9rem; padding-inline: 1.4rem; border-color: rgb(255 255 255 / .6); box-shadow: 0 10px 30px rgb(0 0 0 / .3); }
+
+/* 13. REVEALS, MÓVIL Y ACCESIBILIDAD -------------------------- */
+/* data-reveal="lineas" | "foto" | "sube" */
+.js [data-reveal="lineas"] .linea { display: block; overflow: hidden; padding-block: .12em .03em; margin-top: -.12em; }
+.js [data-reveal="lineas"] .linea > span { display: block; transform: translateY(115%) rotate(3deg); transform-origin: left; font-stretch: 70%; transition: transform 1.1s var(--curva), font-stretch 1.6s var(--curva); transition-delay: calc(var(--i) * .1s); }
+.js [data-reveal="lineas"].es-visible .linea > span { transform: none; font-stretch: 112%; }
+.js [data-reveal="foto"] .foto { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--corte); }
+.js [data-reveal="foto"] .foto img { scale: 1.35; transition: scale 1.8s var(--curva); }
+.js [data-reveal="foto"].es-visible .foto { clip-path: inset(0); }
+.js [data-reveal="foto"].es-visible .foto img { scale: 1; }
+.js [data-reveal="sube"] { opacity: 0; translate: 0 2.5rem; transition: opacity 1s, translate 1.2s var(--curva); }
+.js [data-reveal="sube"].es-visible { opacity: 1; translate: 0 0; }
+
+.barra { position: fixed; z-index: 60; top: 0; left: 0; width: 100%; height: 3px; background: var(--magenta-claro); transform: scaleX(0); transform-origin: left; }
+
+@media (max-width: 960px) {
+  .nav, .cabecera__cta { display: none; }
+  .cabecera__menu { display: block; }
+  .slide__contenido { grid-template-columns: 1fr; bottom: 11rem; }
+  .slide__titulo { font-size: clamp(2.4rem, 12.5vw, 6rem); }
+  .slide.es-activa .linea > span, .slide.es-saliente .linea > span { font-stretch: 78%; }
+  .hero__controles { bottom: 6rem; padding-right: 0; }
+  .filosofia__rejilla, .contacto__rejilla { grid-template-columns: 1fr; }
+  .visor { display: none; }
+  .razon { min-height: 0; }
+  .programa { grid-template-columns: 1fr; position: relative; top: auto; margin-bottom: 1.5rem; transform: none; filter: none; }
+  .programa .foto { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+  .mosaico figure:nth-child(n) { margin-top: 0; --velocidad: 3rem; }
+  .mosaico figure:nth-child(1), .mosaico figure:nth-child(4) { grid-column: 1 / -1; }
+  .mosaico figure:nth-child(2) { grid-column: 4 / -1; }
+  .mosaico figure:nth-child(3) { grid-column: 1 / 10; }
+  .marca__palabra { font-size: 20vw; }
+  .titulo, .js .titulo[data-reveal="lineas"].es-visible .linea > span { font-stretch: 90%; }
+}
+@media (max-width: 600px) {
+  .formulario { grid-template-columns: 1fr; }
+  .campo { grid-column: 1 / -1; }
+  .slide__texto { font-size: .95rem; }
+  .pestana { font-size: .8rem; }
+}
+/* pantallas bajas: sin tarjetas fijas, para que no se corte contenido */
+@media (max-height: 700px) and (min-width: 961px) {
+  .programa { position: relative; top: auto; margin-bottom: 2rem; transform: none; filter: none; }
+  .slide__titulo { font-size: min(9vw, 15vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
+  .hero__escena { clip-path: none; }
+  .slide__foto, .slide__contenido, .mosaico figure, .programa { transform: none !important; opacity: 1; filter: none; }
+  .marca { height: auto; --p: .85; }
+  .pie__palabra { --p: .6; }
+  .marca__fijo { position: relative; }
+  .manifiesto .palabra, .testimonio .palabra, .razon { opacity: 1; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SportsActivityLocation",
-          "@id": "https://www.clubauka.es/#organization",
-          "name": "Club Auka | Fit Kid Madrid",
-          "url": "https://www.clubauka.es/",
-          "logo": "https://static.wixstatic.com/media/b27f5e_fa5faac4dae4471987a7ee47ec2bdb92~mv2.png",
-          "description": "Club deportivo de Fit Kid en Madrid. Formación corporal con estructura, progresión y propósito: gimnasia rítmica, artística, acrobacia y baile.",
-          "telephone": "+34674921953",
-          "email": "clubauka@gmail.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Madrid",
-            "addressRegion": "Comunidad de Madrid",
-            "addressCountry": "ES"
-          },
-          "sameAs": [
-            "https://profmarianelalagun.wixsite.com/clubauka"
-          ]
-        },
-        {
-          "@type": "Course",
-          "name": "Formación Integral en Fit Kid Madrid",
-          "description": "Disciplina deportiva y formativa que fusiona la técnica de la gimnasia rítmica y artística, la fuerza de la acrobacia y la expresión del baile.",
-          "provider": {
-            "@id": "https://www.clubauka.es/#organization"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "¿Qué es el Fit Kid en Club Auka?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "El Fit Kid es una disciplina deportiva y formativa que fusiona la técnica de la gimnasia rítmica y artística, la fuerza de la acrobacia y la expresión del baile. En Club Auka lo entendemos como un espacio estructurado donde el movimiento consciente se convierte en una herramienta de desarrollo físico y personal."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Qué significa AUKA?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "AUKA significa 'guerrero', representando la fortaleza interior y física que se construye a través del movimiento consciente, el respeto y el sentido de pertenencia."
-              }
-            }
-          ]
-        }
+      "@type": "SportsActivityLocation",
+      "@id": "https://www.clubauka.es/#organization",
+      "name": "Club Auka | Fit Kid Madrid",
+      "url": "https://www.clubauka.es/",
+      "logo": "https://static.wixstatic.com/media/b27f5e_fa5faac4dae4471987a7ee47ec2bdb92~mv2.png",
+      "description": "Club deportivo de Fit Kid en Madrid. Formación corporal con estructura, progresión y propósito: gimnasia rítmica, artística, acrobacia y baile.",
+      "telephone": "+34674921953",
+      "email": "clubauka@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressRegion": "Comunidad de Madrid", "addressCountry": "ES" },
+      "sameAs": ["https://profmarianelalagun.wixsite.com/clubauka"]
+    },
+    {
+      "@type": "Course",
+      "name": "Formación Integral en Fit Kid Madrid",
+      "description": "Disciplina deportiva y formativa que fusiona la técnica de la gimnasia rítmica y artística, la fuerza de la acrobacia y la expresión del baile.",
+      "provider": { "@id": "https://www.clubauka.es/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Qué es el Fit Kid en Club Auka?", "acceptedAnswer": { "@type": "Answer", "text": "El Fit Kid es una disciplina deportiva y formativa que fusiona la técnica de la gimnasia rítmica y artística, la fuerza de la acrobacia y la expresión del baile. En Club Auka lo entendemos como un espacio estructurado donde el movimiento consciente se convierte en una herramienta de desarrollo físico y personal." } },
+        { "@type": "Question", "name": "¿Qué significa AUKA?", "acceptedAnswer": { "@type": "Answer", "text": "AUKA significa 'guerrero', representando la fortaleza interior y física que se construye a través del movimiento consciente, el respeto y el sentido de pertenencia." } }
       ]
     }
-    </script>
+  ]
+}
+</script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="antialiased selection:bg-auka-magenta selection:text-white">
 
-    <!-- Filtros SVG Ópticos para Liquid Glass Real (Lente Convexa + Dispersión Cromática) -->
-    <svg class="fixed w-0 h-0 pointer-events-none" aria-hidden="true">
-        <defs>
-            <!-- Mapa de refracción líquida intensificado para el Header fijo -->
-            <filter id="liquid-lens-nav" x="-8%" y="-35%" width="116%" height="170%" color-interpolation-filters="sRGB">
-                <feTurbulence id="nav-wave" type="fractalNoise" baseFrequency="0.008 0.048" numOctaves="2" seed="3" result="wave" />
-                <feGaussianBlur in="wave" stdDeviation="2.2" result="smoothLens" />
-                <!-- Mayor escala de desplazamiento para deformación visible al hacer scroll -->
-                <feDisplacementMap in="SourceGraphic" in2="smoothLens" scale="52" xChannelSelector="R" yChannelSelector="G" result="dispR" />
-                <feDisplacementMap in="SourceGraphic" in2="smoothLens" scale="44" xChannelSelector="R" yChannelSelector="G" result="dispG" />
-                <feDisplacementMap in="SourceGraphic" in2="smoothLens" scale="36" xChannelSelector="R" yChannelSelector="G" result="dispB" />
-                <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
-                <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
-                <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
-                <feBlend in="r" in2="g" mode="screen" result="rg" />
-                <feBlend in="rg" in2="b" mode="screen" />
-            </filter>
+<body>
+<div class="barra" aria-hidden="true"></div>
 
-            <!-- Lente líquida para botones y flechas del slider -->
-            <filter id="liquid-lens-btn" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
-                <feTurbulence type="fractalNoise" baseFrequency="0.015 0.045" numOctaves="2" seed="9" result="btnLens" />
-                <feGaussianBlur in="btnLens" stdDeviation="1.8" result="btnSmooth" />
-                <feDisplacementMap in="SourceGraphic" in2="btnSmooth" scale="18" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-        </defs>
-    </svg>
+<header class="cabecera">
+  <a class="logo" href="#inicio" aria-label="Club Auka, ir al inicio">
+    <img src="https://static.wixstatic.com/media/b27f5e_fa5faac4dae4471987a7ee47ec2bdb92~mv2.png" alt="Club Auka Fit Kid Madrid">
+    <span class="logo__texto" hidden>AUKA</span>
+  </a>
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="rueda" href="#disciplina">Disciplina</a>
+    <a class="rueda" href="#filosofia">Filosofía</a>
+    <a class="rueda" href="#programas">Programas</a>
+    <a class="rueda" href="#comunidad">Comunidad</a>
+  </nav>
+  <a class="btn cabecera__cta" href="#contacto">Contacto</a>
+  <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
 
-    <!-- NAVEGACIÓN FIJA CON LIQUID GLASS (Deforma ópticamente el contenido al hacer scroll) -->
-    <header class="fixed top-0 inset-x-0 z-50 liquid-glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="flex items-center justify-between h-20 sm:h-24">
-                
-                <!-- Logotipo Oficial Club Auka -->
-                <a href="#inicio" class="flex items-center gap-3 group" aria-label="Club Auka Fit Kid Madrid">
-                    <div class="relative h-12 sm:h-14 w-auto flex items-center justify-center">
-                        <img 
-                            src="https://static.wixstatic.com/media/b27f5e_fa5faac4dae4471987a7ee47ec2bdb92~mv2.png" 
-                            alt="Logo Oficial Club Auka Fit Kid Madrid"
-                            class="h-12 sm:h-14 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
-                            onerror="this.style.display='none'; document.getElementById('auka-svg-logo').classList.remove('hidden');"
-                        >
-                        <svg id="auka-svg-logo" class="hidden h-12 w-14" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M70 14L36 86H49L56 70H84L91 86H104L70 14ZM61 59L70 38L79 59H61Z" fill="#FFFFFF"/>
-                            <path d="M68 55C84 52 100 39 118 37C103 45 86 58 70 61L68 55Z" fill="#B82D65"/>
-                            <path d="M22 44C38 45 53 53 68 56L66 61C51 57 36 49 22 44Z" fill="#FFFFFF"/>
-                            <text x="70" y="108" fill="#B82D65" font-family="Inter, sans-serif" font-weight="700" font-size="16" letter-spacing="3" text-anchor="middle">FIT KID</text>
-                        </svg>
-                    </div>
-                </a>
+<nav class="menu" id="menu" aria-label="Menú móvil">
+  <a href="#inicio">Inicio</a>
+  <a href="#disciplina">Disciplina</a>
+  <a href="#filosofia">Filosofía</a>
+  <a href="#programas">Programas</a>
+  <a href="#comunidad">Comunidad</a>
+  <a class="btn" href="#contacto">Solicitar clase de prueba</a>
+</nav>
 
-                <!-- Enlaces Editoriales Centrados (Desktop) -->
-                <nav class="hidden md:flex items-center gap-9 text-xs tracking-[0.14em] uppercase font-normal text-neutral-300" aria-label="Navegación principal">
-                    <a href="#inicio" class="flex items-center gap-2 text-white font-medium">
-                        <span class="w-1.5 h-1.5 rounded-full bg-auka-magenta"></span>
-                        Inicio
-                    </a>
-                    <a href="#disciplina" class="hover:text-white transition-colors">Disciplina</a>
-                    <a href="#filosofia" class="hover:text-white transition-colors">Filosofía</a>
-                    <a href="#programas" class="hover:text-white transition-colors">Programas</a>
-                    <a href="#comunidad" class="hover:text-white transition-colors">Comunidad</a>
-                </nav>
+<main>
 
-                <!-- Botón Contacto Liquid Glass -->
-                <div class="hidden md:flex items-center">
-                    <a href="#contacto" class="liquid-glass-btn px-7 py-3 rounded-xl text-xs uppercase tracking-[0.18em] font-medium text-white">
-                        Contacto
-                    </a>
-                </div>
+<!-- ==================================================================
+     SLIDES DEL HERO
 
-                <!-- Botón Menú Móvil Liquid Glass -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" type="button" class="liquid-glass-btn p-3 rounded-xl text-white focus:outline-none" aria-expanded="false" aria-label="Abrir menú">
-                        <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 17h16" />
-                        </svg>
-                        <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+     Cada bloque <article class="slide"> es una slide completa:
+     foto, título, texto y botones juntos.
+
+     • Añadir slide   → copia un bloque entero y pégalo debajo.
+     • Quitar slide   → borra el bloque entero.
+     • Reordenar      → mueve el bloque.
+     • data-nombre    → texto de la pestaña inferior.
+     • Título         → cada <span> es una línea (mejor 2, cortas).
+     • Encuadre foto  → añade data-encuadre="50% 20%" al <img>.
+     • Duración       → data-duracion (segundos) en la <section>.
+
+     Las pestañas y las animaciones se crean solas.
+     Solo la primera slide usa <h1>; las demás, <h2>.
+     ================================================================== -->
+<section class="hero" id="inicio" data-duracion="7" aria-roledescription="carrusel" aria-label="Destacados">
+  <div class="hero__escena">
+
+    <!-- SLIDE 1 -->
+    <article class="slide" data-nombre="Aprender">
+      <div class="slide__foto">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1800&q=85"
+             alt="Entrenamiento de Fit Kid en Club Auka Madrid">
+      </div>
+      <div class="slide__contenido">
+        <h1 class="slide__titulo">
+          <span>Entrenar es</span>
+          <span>aprender</span>
+          <span class="solo-lectores">Fit Kid en Madrid</span>
+        </h1>
+        <p class="slide__texto">Club deportivo de Fit Kid en Madrid. Formación corporal con estructura, progresión y propósito.</p>
+        <div class="slide__acciones">
+          <a class="btn" href="#contacto">Quiero una clase de prueba</a>
+          <a class="enlace" href="#disciplina">Explorar el método</a>
         </div>
+      </div>
+    </article>
 
-        <!-- Menú Móvil Desplegable -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#111111]/95 backdrop-blur-xl border-t border-white/10 px-6 py-8 space-y-5">
-            <a href="#inicio" class="mobile-link block font-serif text-3xl text-white">Inicio</a>
-            <a href="#disciplina" class="mobile-link block font-serif text-3xl text-neutral-300 hover:text-white">La Disciplina</a>
-            <a href="#filosofia" class="mobile-link block font-serif text-3xl text-neutral-300 hover:text-white">Por qué Club Auka</a>
-            <a href="#programas" class="mobile-link block font-serif text-3xl text-neutral-300 hover:text-white">Programas &amp; Core Gym</a>
-            <a href="#comunidad" class="mobile-link block font-serif text-3xl text-neutral-300 hover:text-white">Comunidad</a>
-            <div class="pt-4 border-t border-white/10">
-                <a href="#contacto" class="mobile-link liquid-glass-btn block w-full text-center py-4 rounded-xl text-xs uppercase tracking-[0.2em] text-white font-medium">
-                    Solicitar Clase de Prueba
-                </a>
-            </div>
+    <!-- SLIDE 2 -->
+    <article class="slide" data-nombre="Expresión">
+      <div class="slide__foto">
+        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1800&q=85"
+             alt="Expresión corporal y técnica de gimnasia en Club Auka">
+      </div>
+      <div class="slide__contenido">
+        <h2 class="slide__titulo">
+          <span>Técnica y</span>
+          <span>expresión</span>
+        </h2>
+        <p class="slide__texto">Fusión de gimnasia rítmica, artística, acrobacia y baile dirigida con rigor técnico en Madrid.</p>
+        <div class="slide__acciones">
+          <a class="btn" href="#programas">Ver programas por nivel</a>
+          <a class="enlace" href="#filosofia">Por qué Club Auka</a>
         </div>
-    </header>
+      </div>
+    </article>
 
-    <main>
-        <!-- HERO EDITORIAL TIPO MODA CON CARRUSEL + FLECHAS + ZOOM IN SUTIL -->
-        <section id="inicio" class="relative min-h-screen flex flex-col justify-between bg-[#111111] pt-24 sm:pt-28 pb-10 overflow-hidden">
-            
-            <!-- Fondo Carrusel de Imágenes Blanco y Negro con Zoom In Sutil -->
-            <div id="hero-carousel" class="absolute inset-0 z-0">
-                <!-- Slide 1 -->
-                <div class="hero-slide is-active absolute inset-0" data-slide="0">
-                    <img 
-                        src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1800&q=85" 
-                        onerror="this.onerror=null;this.src='https://placehold.co/1600x1000/181818/666666?text=CLUB+AUKA+MADRID';"
-                        alt="Gimnasta de Fit Kid en Club Auka Madrid realizando arco acrobático"
-                        class="hero-slide-img w-full h-full object-cover object-center"
-                        loading="eager"
-                    >
-                </div>
-
-                <!-- Slide 2 -->
-                <div class="hero-slide absolute inset-0" data-slide="1">
-                    <img 
-                        src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1800&q=85" 
-                        onerror="this.onerror=null;this.src='https://placehold.co/1600x1000/181818/666666?text=ENTRENAR+ES+APRENDER';"
-                        alt="Expresión corporal y técnica de gimnasia en Club Auka Madrid"
-                        class="hero-slide-img w-full h-full object-cover object-center"
-                        loading="lazy"
-                    >
-                </div>
-
-                <!-- Slide 3 -->
-                <div class="hero-slide absolute inset-0" data-slide="2">
-                    <img 
-                        src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1800&q=85" 
-                        onerror="this.onerror=null;this.src='https://placehold.co/1600x1000/181818/666666?text=FIT+KID+MADRID';"
-                        alt="Danza acrobática y control postural en Club Auka"
-                        class="hero-slide-img w-full h-full object-cover object-center"
-                        loading="lazy"
-                    >
-                </div>
-
-                <!-- Viñeta cinematográfica para contraste perfecto de la tipografía -->
-                <div class="absolute inset-0 z-10 bg-gradient-to-b from-[#111111]/85 via-[#111111]/35 to-[#111111]"></div>
-                <div class="absolute inset-0 z-10 bg-radial from-transparent via-[#111111]/20 to-[#111111]/80"></div>
-            </div>
-
-            <!-- Línea fina superior bajo el header -->
-            <div class="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-                <div class="editorial-hairline"></div>
-            </div>
-
-            <!-- Contenedor Central con Flechas Liquid Glass + Textos Sincronizados -->
-            <div class="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 my-auto flex items-center justify-between gap-4">
-                
-                <!-- Flecha Izquierda Liquid Glass (Desktop) -->
-                <button id="hero-prev" type="button" aria-label="Imagen anterior" class="hidden md:flex liquid-glass-btn w-12 h-12 rounded-full items-center justify-center text-white shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" />
-                    </svg>
-                </button>
-
-                <!-- Contenedor de Textos Sincronizados con Reveal por Línea -->
-                <div class="mx-auto max-w-4xl py-8">
-                    <!-- Slide 1 Copy (H1 principal para SEO) -->
-                    <div class="hero-copy is-active flex-col items-center justify-center text-center" data-copy="0">
-                        <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[4.2rem] text-white leading-[0.96] tracking-[-0.02em] uppercase select-none drop-shadow-2xl">
-                            <span class="line-mask"><span class="line-inner" style="--delay: 0.08s;">ENTRENAR <span class="italic lowercase font-normal">es</span></span></span>
-                            <span class="line-mask"><span class="line-inner" style="--delay: 0.22s;">APRENDER. </span></span>
-                            <span class="line-mask"><span class="font-sans font-semibold text-auka-magenta tracking-tight">FITKID</span><span class="line-inner normal-case" style="--delay: 0.36s;">Madrid</span></span>
-                        </h1>
-
-                        <div class="line-mask mt-6 max-w-md">
-                            <p class="line-inner text-xs sm:text-sm md:text-base text-neutral-200 font-light leading-relaxed tracking-wide" style="--delay: 0.50s;">
-                                Club deportivo de Fit Kid en Madrid. Formación corporal con estructura, progresión y propósito.
-                            </p>
-                        </div>
-
-                        <div class="line-mask mt-8">
-                            <div class="line-inner flex flex-col sm:flex-row items-center justify-center gap-4 py-1" style="--delay: 0.64s;">
-                                <a href="#contacto" class="liquid-glass-btn px-8 py-4 rounded-xl text-xs uppercase tracking-[0.2em] font-medium text-white">
-                                    Quiero una clase de prueba
-                                </a>
-                                <a href="#disciplina" class="text-xs uppercase tracking-[0.18em] text-neutral-300 hover:text-white transition-colors py-2 px-4">
-                                    Explorar método ↓
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 2 Copy -->
-                    <div class="hero-copy flex-col items-center justify-center text-center" data-copy="1">
-                        <p class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[4.2rem] text-white leading-[0.96] tracking-[-0.02em] uppercase select-none drop-shadow-2xl">
-                            <span class="line-mask"><span class="line-inner" style="--delay: 0.08s;">TÉCNICA <span class="italic lowercase font-normal">y</span></span></span>
-                            <span class="line-mask"><span class="line-inner" style="--delay: 0.22s;">EXPRESIÓN. <span class="font-sans font-semibold text-auka-magenta tracking-tight">AUKA</span></span></span>
-                            <span class="line-mask"><span class="line-inner normal-case" style="--delay: 0.36s;">Formación</span></span>
-                        </p>
-
-                        <div class="line-mask mt-6 max-w-md">
-                            <p class="line-inner text-xs sm:text-sm md:text-base text-neutral-200 font-light leading-relaxed tracking-wide" style="--delay: 0.50s;">
-                                Fusión de gimnasia rítmica, artística, acrobacia y baile dirigida con rigor técnico en Madrid.
-                            </p>
-                        </div>
-
-                        <div class="line-mask mt-8">
-                            <div class="line-inner flex flex-col sm:flex-row items-center justify-center gap-4 py-1" style="--delay: 0.64s;">
-                                <a href="#programas" class="liquid-glass-btn px-8 py-4 rounded-xl text-xs uppercase tracking-[0.2em] font-medium text-white">
-                                    Ver programas por nivel
-                                </a>
-                                <a href="#filosofia" class="text-xs uppercase tracking-[0.18em] text-neutral-300 hover:text-white transition-colors py-2 px-4">
-                                    Por qué Club Auka ↓
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 3 Copy -->
-                    <div class="hero-copy flex-col items-center justify-center text-center" data-copy="2">
-                        <p class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[4.2rem] text-white leading-[0.96] tracking-[-0.02em] uppercase select-none drop-shadow-2xl">
-                            <span class="line-mask"><span class="line-inner" style="--delay: 0.08s;">CARÁCTER <span class="italic lowercase font-normal">a través</span></span></span>
-                            <span class="line-mask"><span class="line-inner" style="--delay: 0.22s;"><span class="italic lowercase font-normal">del</span> HÁBITO. <span class="font-sans font-semibold text-auka-magenta tracking-tight">CORE</span></span></span>
-                            <span class="line-mask"><span class="line-inner normal-case" style="--delay: 0.36s;">Comunidad</span></span>
-                        </p>
-
-                        <div class="line-mask mt-6 max-w-md">
-                            <p class="line-inner text-xs sm:text-sm md:text-base text-neutral-200 font-light leading-relaxed tracking-wide" style="--delay: 0.50s;">
-                                Fortaleza física e interior, disciplina y sentido de pertenencia desde iniciación hasta proyección.
-                            </p>
-                        </div>
-
-                        <div class="line-mask mt-8">
-                            <div class="line-inner flex flex-col sm:flex-row items-center justify-center gap-4 py-1" style="--delay: 0.64s;">
-                                <a href="#contacto" class="liquid-glass-btn px-8 py-4 rounded-xl text-xs uppercase tracking-[0.2em] font-medium text-white">
-                                    Reservar valoración
-                                </a>
-                                <a href="#comunidad" class="text-xs uppercase tracking-[0.18em] text-neutral-300 hover:text-white transition-colors py-2 px-4">
-                                    Ver galería ↓
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Flecha Derecha Liquid Glass (Desktop) -->
-                <button id="hero-next" type="button" aria-label="Siguiente imagen" class="hidden md:flex liquid-glass-btn w-12 h-12 rounded-full items-center justify-center text-white shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Pie de Hero Editorial + Controles Slider Móvil/Indicadores -->
-            <div class="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] uppercase tracking-[0.2em] text-neutral-400">
-                <div class="flex items-center gap-3">
-                    <!-- Controles táctiles para móvil -->
-                    <button id="hero-prev-mobile" type="button" aria-label="Anterior" class="md:hidden liquid-glass-btn w-9 h-9 rounded-full flex items-center justify-center text-white">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" /></svg>
-                    </button>
-                    <div class="flex items-center gap-2" role="tablist" aria-label="Diapositivas">
-                        <button type="button" data-slide-to="0" class="hero-dot w-6 h-0.5 bg-auka-magenta transition-all" aria-label="Imagen 1"></button>
-                        <button type="button" data-slide-to="1" class="hero-dot w-3 h-0.5 bg-white/30 hover:bg-white/60 transition-all" aria-label="Imagen 2"></button>
-                        <button type="button" data-slide-to="2" class="hero-dot w-3 h-0.5 bg-white/30 hover:bg-white/60 transition-all" aria-label="Imagen 3"></button>
-                    </div>
-                    <button id="hero-next-mobile" type="button" aria-label="Siguiente" class="md:hidden liquid-glass-btn w-9 h-9 rounded-full flex items-center justify-center text-white">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" /></svg>
-                    </button>
-                </div>
-
-                <span class="text-neutral-300 italic font-serif normal-case text-sm tracking-normal text-center">“Fortaleza a través del movimiento consciente. Carácter a través del hábito.”</span>
-                <span class="hidden sm:inline">AUKA · Madrid</span>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 01: LA DISCIPLINA (Editorial Blanco Hueso / Contraste Monocromo) -->
-        <section id="disciplina" class="py-24 lg:py-36 bg-auka-paper text-[#111111]">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-                
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end pb-16 border-b border-neutral-300">
-                    <div class="lg:col-span-7">
-                        <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-auka-magenta font-medium mb-4">
-                            <span class="w-1.5 h-1.5 rounded-full bg-auka-magenta"></span>
-                            01 · La Disciplina
-                        </span>
-                        <h2 class="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-tight text-[#111111]">
-                            ¿Qué es el <span class="italic">Fit Kid</span> en Club Auka?
-                        </h2>
-                    </div>
-                    <div class="lg:col-span-5 space-y-4 text-neutral-600 text-sm sm:text-base font-light leading-relaxed">
-                        <p>
-                            El <strong class="font-medium text-[#111111]">Fit Kid</strong> es una disciplina deportiva y formativa que fusiona la técnica de la gimnasia rítmica y artística, la fuerza de la acrobacia y la expresión del baile.
-                        </p>
-                        <p>
-                            En AUKA lo entendemos como un espacio estructurado donde el movimiento consciente se convierte en herramienta de desarrollo físico y personal.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 4 Pilares Minimalistas de Alta Moda -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-neutral-300 pt-14">
-                    <article class="py-6 sm:py-0 sm:pr-8 space-y-4">
-                        <span class="font-serif italic text-3xl text-auka-magenta">I.</span>
-                        <h3 class="font-serif text-2xl sm:text-3xl text-[#111111]">Técnica Integral</h3>
-                        <p class="text-sm text-neutral-600 font-light leading-relaxed">
-                            Fusión precisa de gimnasia rítmica, artística y acrobacia para alcanzar un control corporal absoluto.
-                        </p>
-                    </article>
-
-                    <article class="py-6 sm:py-0 sm:px-8 space-y-4">
-                        <span class="font-serif italic text-3xl text-auka-magenta">II.</span>
-                        <h3 class="font-serif text-2xl sm:text-3xl text-[#111111]">Fuerza y Control</h3>
-                        <p class="text-sm text-neutral-600 font-light leading-relaxed">
-                            Desarrollo progresivo de potencia física, flexibilidad activa y coordinación para cada elemento acrobático.
-                        </p>
-                    </article>
-
-                    <article class="py-6 sm:py-0 sm:px-8 space-y-4">
-                        <span class="font-serif italic text-3xl text-auka-magenta">III.</span>
-                        <h3 class="font-serif text-2xl sm:text-3xl text-[#111111]">Hábito y Disciplina</h3>
-                        <p class="text-sm text-neutral-600 font-light leading-relaxed">
-                            Construcción de la constancia y el compromiso con el propio proceso de aprendizaje en Madrid.
-                        </p>
-                    </article>
-
-                    <article class="py-6 sm:py-0 sm:pl-8 space-y-4">
-                        <span class="font-serif italic text-3xl text-auka-magenta">IV.</span>
-                        <h3 class="font-serif text-2xl sm:text-3xl text-[#111111]">Confianza y Autonomía</h3>
-                        <p class="text-sm text-neutral-600 font-light leading-relaxed">
-                            Empoderamiento a través de la superación de retos personales, fortaleciendo la autoestima dentro y fuera de sala.
-                        </p>
-                    </article>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- SECCIÓN 02: FILOSOFÍA Y POR QUÉ CLUB AUKA (Oscuro Editorial + Foto B&N) -->
-        <section id="filosofia" class="py-24 lg:py-36 bg-[#111111] text-white border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
-                    
-                    <!-- Columna Izquierda Editorial -->
-                    <div class="lg:col-span-5 space-y-8">
-                        <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-auka-magenta font-medium">
-                            <span class="w-1.5 h-1.5 rounded-full bg-auka-magenta"></span>
-                            02 · Identidad AUKA
-                        </span>
-                        <h2 class="font-serif text-4xl sm:text-6xl leading-[0.98] text-white">
-                            Por qué elegir <span class="italic">Club Auka</span>
-                        </h2>
-                        <p class="text-neutral-400 text-sm sm:text-base font-light leading-relaxed">
-                            <strong class="text-white font-medium">AUKA significa “guerrero”</strong>. Representamos la fortaleza que se construye a través del movimiento consciente, la disciplina y el respeto.
-                        </p>
-
-                        <!-- Fotografía B&N Vertical -->
-                        <div class="group relative rounded-2xl overflow-hidden border border-white/10 aspect-[4/5]">
-                            <img 
-                                src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=85" 
-                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/181818/888888?text=MOVIMIENTO+CONSCIENTE';"
-                                alt="Alumna entrenando expresión corporal y danza en Club Auka Madrid"
-                                class="w-full h-full object-cover bw-editorial"
-                                loading="lazy"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent"></div>
-                            <div class="absolute bottom-5 left-5 right-5">
-                                <p class="font-serif italic text-xl text-white">“El hábito forma el carácter.”</p>
-                            </div>
-                        </div>
-
-                        <!-- Testimonio Real -->
-                        <blockquote class="pt-4 border-t border-white/15 space-y-3">
-                            <p class="font-serif italic text-2xl text-neutral-200 leading-snug">
-                                “Mi hija está feliz con esta disciplina en la que aprende y disfruta; sin duda, la profe Marianela hace posible el aprendizaje y diversión.”
-                            </p>
-                            <footer class="text-xs uppercase tracking-[0.18em] text-neutral-400">
-                                — Luis Miguel Mesa Hontoria · <span class="text-auka-magenta">Familia Club Auka</span>
-                            </footer>
-                        </blockquote>
-                    </div>
-
-                    <!-- Columna Derecha: Las 6 Razones en Lista Editorial -->
-                    <div class="lg:col-span-7 divide-y divide-white/10 border-t border-b border-white/10">
-                        <div class="py-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                            <span class="font-serif italic text-2xl text-auka-magenta shrink-0">01</span>
-                            <div>
-                                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Entrenamiento con Propósito</h3>
-                                <p class="text-neutral-400 text-sm font-light leading-relaxed">
-                                    No realizamos actividades recreativas aisladas; cada clase cuenta con planificación técnica, intención y evolución real.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="py-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                            <span class="font-serif italic text-2xl text-auka-magenta shrink-0">02</span>
-                            <div>
-                                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Formación Técnica Integral</h3>
-                                <p class="text-neutral-400 text-sm font-light leading-relaxed">
-                                    Combinamos con método elementos de gimnasia rítmica, gimnasia artística, acrobacias, entrenamiento aeróbico y expresión corporal.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="py-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                            <span class="font-serif italic text-2xl text-auka-magenta shrink-0">03</span>
-                            <div>
-                                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Desarrollo de Carácter</h3>
-                                <p class="text-neutral-400 text-sm font-light leading-relaxed">
-                                    Fomentamos la disciplina, la constancia y el compromiso como herramientas para la autonomía y la confianza personal.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="py-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                            <span class="font-serif italic text-2xl text-auka-magenta shrink-0">04</span>
-                            <div>
-                                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Identidad y Comunidad</h3>
-                                <p class="text-neutral-400 text-sm font-light leading-relaxed">
-                                    Promovemos una cultura deportiva basada en el respeto mutuo, la fortaleza interior y el sentido de pertenencia.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="py-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                            <span class="font-serif italic text-2xl text-auka-magenta shrink-0">05</span>
-                            <div>
-                                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Proyección Profesional</h3>
-                                <p class="text-neutral-400 text-sm font-light leading-relaxed">
-                                    Camino de crecimiento para grupos avanzados, con posibilidades de perfeccionamiento e intercambio a nivel internacional.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="py-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-8">
-                            <span class="font-serif italic text-2xl text-auka-magenta shrink-0">06</span>
-                            <div>
-                                <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Equilibrio Real</h3>
-                                <p class="text-neutral-400 text-sm font-light leading-relaxed">
-                                    Balanceamos el rigor técnico y el perfil profesional de la enseñanza con el disfrute genuino de cada entrenamiento.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 03: PROGRAMAS & CORE GYM (Fondo Blanco Hueso Editorial) -->
-        <section id="programas" class="py-24 lg:py-36 bg-auka-paper text-[#111111]">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-                
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-neutral-300">
-                    <div>
-                        <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-auka-magenta font-medium mb-4">
-                            <span class="w-1.5 h-1.5 rounded-full bg-auka-magenta"></span>
-                            03 · Formación por Niveles
-                        </span>
-                        <h2 class="font-serif text-4xl sm:text-6xl leading-[0.98] text-[#111111]">
-                            Programas <span class="italic">&amp; Core Gym</span>
-                        </h2>
-                    </div>
-
-                    <!-- Filtro minimalista -->
-                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar programas">
-                        <button type="button" data-filter="all" class="program-tab px-4 py-2 rounded-lg text-xs uppercase tracking-[0.15em] bg-[#111111] text-white transition-all">
-                            Todos
-                        </button>
-                        <button type="button" data-filter="iniciacion" class="program-tab px-4 py-2 rounded-lg text-xs uppercase tracking-[0.15em] border border-neutral-300 text-neutral-700 hover:border-[#111111] transition-all">
-                            Formativo
-                        </button>
-                        <button type="button" data-filter="avanzado" class="program-tab px-4 py-2 rounded-lg text-xs uppercase tracking-[0.15em] border border-neutral-300 text-neutral-700 hover:border-[#111111] transition-all">
-                            Avanzado
-                        </button>
-                        <button type="button" data-filter="coregym" class="program-tab px-4 py-2 rounded-lg text-xs uppercase tracking-[0.15em] border border-neutral-300 text-neutral-700 hover:border-[#111111] transition-all">
-                            Core Gym
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tarjetas Editoriales Monocromáticas -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
-                    
-                    <!-- Programa 1 -->
-                    <article class="program-card flex flex-col justify-between p-8 sm:p-10 rounded-2xl bg-white border border-neutral-200" data-category="iniciacion">
-                        <div>
-                            <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-neutral-400 mb-6">
-                                <span>Nivel 01</span>
-                                <span class="text-auka-magenta">Iniciación &amp; Base</span>
-                            </div>
-                            <h3 class="font-serif text-3xl sm:text-4xl text-[#111111] mb-4">Fit Kid Formativo</h3>
-                            <p class="text-sm text-neutral-600 font-light leading-relaxed mb-8">
-                                Para niñas que comienzan desde cero o con base previa. Trabajamos postura, flexibilidad activa, ritmo y primeras acrobacias de forma segura.
-                            </p>
-                            <ul class="space-y-3 text-xs uppercase tracking-[0.12em] text-neutral-700 border-t border-neutral-200 pt-6">
-                                <li>— Sin experiencia previa necesaria</li>
-                                <li>— Grupos organizados por edad en Madrid</li>
-                                <li>— Progresión técnica paso a paso</li>
-                            </ul>
-                        </div>
-                        <a href="#contacto" data-program="Fit Kid Formativo (Iniciación / Base)" class="select-program-btn liquid-glass-btn-light mt-10 block w-full text-center py-4 px-6 rounded-xl text-xs uppercase tracking-[0.18em] font-medium">
-                            Solicitar clase de prueba
-                        </a>
-                    </article>
-
-                    <!-- Programa 2 -->
-                    <article class="program-card flex flex-col justify-between p-8 sm:p-10 rounded-2xl bg-[#111111] text-white border border-[#111111]" data-category="avanzado">
-                        <div>
-                            <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-neutral-400 mb-6">
-                                <span>Nivel 02</span>
-                                <span class="text-auka-magenta">Tecnificación</span>
-                            </div>
-                            <h3 class="font-serif text-3xl sm:text-4xl text-white mb-4">Fit Kid Proyección</h3>
-                            <p class="text-sm text-neutral-400 font-light leading-relaxed mb-8">
-                                Perfeccionamiento de saltos, giros, elementos acrobáticos complejos y montaje coreográfico con proyección e intercambio deportivo.
-                            </p>
-                            <ul class="space-y-3 text-xs uppercase tracking-[0.12em] text-neutral-300 border-t border-white/15 pt-6">
-                                <li>— Planificación técnica individualizada</li>
-                                <li>— Dirección de la profe Marianela</li>
-                                <li>— Posibilidad de intercambio internacional</li>
-                            </ul>
-                        </div>
-                        <a href="#contacto" data-program="Fit Kid Proyección (Avanzado)" class="select-program-btn liquid-glass-btn mt-10 block w-full text-center py-4 px-6 rounded-xl text-xs uppercase tracking-[0.18em] font-medium text-white">
-                            Solicitar valoración
-                        </a>
-                    </article>
-
-                    <!-- Programa 3 -->
-                    <article class="program-card flex flex-col justify-between p-8 sm:p-10 rounded-2xl bg-white border border-neutral-200" data-category="coregym">
-                        <div>
-                            <div class="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-neutral-400 mb-6">
-                                <span>Complemento</span>
-                                <span class="text-auka-magenta">Acondicionamiento</span>
-                            </div>
-                            <h3 class="font-serif text-3xl sm:text-4xl text-[#111111] mb-4">Core Gym</h3>
-                            <p class="text-sm text-neutral-600 font-light leading-relaxed mb-8">
-                                Entrenamiento específico de fuerza central, estabilidad, movilidad articular y control postural para potenciar el rendimiento corporal.
-                            </p>
-                            <ul class="space-y-3 text-xs uppercase tracking-[0.12em] text-neutral-700 border-t border-neutral-200 pt-6">
-                                <li>— Fortalecimiento profundo y preventivo</li>
-                                <li>— Mejora de equilibrio y potencia</li>
-                                <li>— Sesiones estructuradas en Madrid</li>
-                            </ul>
-                        </div>
-                        <a href="#contacto" data-program="Core Gym (Preparación Física)" class="select-program-btn liquid-glass-btn-light mt-10 block w-full text-center py-4 px-6 rounded-xl text-xs uppercase tracking-[0.18em] font-medium">
-                            Consultar horarios
-                        </a>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 04: COMUNIDAD EN ACCIÓN (Galería Editorial Blanco y Negro) -->
-        <section id="comunidad" class="py-24 lg:py-36 bg-[#111111] text-white border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-                <div class="max-w-2xl mb-16 space-y-4">
-                    <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-auka-magenta font-medium">
-                        <span class="w-1.5 h-1.5 rounded-full bg-auka-magenta"></span>
-                        04 · Comunidad en Acción
-                    </span>
-                    <h2 class="font-serif text-4xl sm:text-6xl leading-[0.98] text-white">
-                        Fuerza, precisión <span class="italic">y dedicación</span>
-                    </h2>
-                    <p class="text-neutral-400 text-sm sm:text-base font-light leading-relaxed">
-                        Nuestra galería captura la esencia de AUKA: desde el movimiento consciente hasta los logros compartidos en cada sesión.
-                    </p>
-                </div>
-
-                <!-- Grid Asimétrico Editorial en Blanco y Negro -->
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                    <figure class="group md:col-span-7 relative rounded-2xl overflow-hidden aspect-[16/11] bg-auka-obsidian border border-white/10">
-                        <img 
-                            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=85" 
-                            onerror="this.onerror=null;this.src='https://placehold.co/1000x700/181818/666666?text=PROGRESION+ACROBATICA';"
-                            alt="Entrenamiento de fuerza y flexibilidad en Club Auka Fit Kid Madrid"
-                            class="w-full h-full object-cover bw-editorial"
-                            loading="lazy"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111]/90 via-transparent to-transparent"></div>
-                        <figcaption class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
-                            <div>
-                                <p class="font-serif text-2xl text-white">Control &amp; Flexibilidad</p>
-                                <p class="text-xs uppercase tracking-[0.16em] text-neutral-400 mt-1">Progresión técnica en sala</p>
-                            </div>
-                            <span class="text-xs text-auka-magenta font-serif italic text-xl">01</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="group md:col-span-5 relative rounded-2xl overflow-hidden aspect-[4/5] md:aspect-auto bg-auka-obsidian border border-white/10">
-                        <img 
-                            src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=800&q=85" 
-                            onerror="this.onerror=null;this.src='https://placehold.co/800x900/181818/666666?text=EXPRESION+Y+RITMO';"
-                            alt="Expresión artística y baile en Club Auka Madrid"
-                            class="w-full h-full object-cover bw-editorial"
-                            loading="lazy"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#111111]/90 via-transparent to-transparent"></div>
-                        <figcaption class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
-                            <div>
-                                <p class="font-serif text-2xl text-white">Expresión &amp; Ritmo</p>
-                                <p class="text-xs uppercase tracking-[0.16em] text-neutral-400 mt-1">Comunidad Club Auka</p>
-                            </div>
-                            <span class="text-xs text-auka-magenta font-serif italic text-xl">02</span>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 05: CONTACTO Y RESERVA DE CLASE DE PRUEBA (Netlify Forms) -->
-        <section id="contacto" class="py-24 lg:py-36 bg-[#111111] text-white border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
-                    
-                    <!-- Datos Oficiales Club Auka -->
-                    <div class="lg:col-span-5 space-y-8">
-                        <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-auka-magenta font-medium">
-                            <span class="w-1.5 h-1.5 rounded-full bg-auka-magenta"></span>
-                            05 · Admisiones &amp; Prueba
-                        </span>
-                        <h2 class="font-serif text-4xl sm:text-6xl leading-[0.98] text-white">
-                            Coordina una <span class="italic">clase de prueba</span>
-                        </h2>
-                        <p class="text-neutral-400 text-sm sm:text-base font-light leading-relaxed">
-                            Estamos aquí para resolver tus dudas sobre niveles, horarios en Madrid y metodología. Escríbenos y acompáñanos a vivir la experiencia Fit Kid.
-                        </p>
-
-                        <div class="space-y-6 pt-4 border-t border-white/10">
-                            <div>
-                                <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-1">Teléfono / WhatsApp</p>
-                                <a href="https://wa.me/34674921953?text=Hola%20Club%20Auka,%20me%20gustar%C3%ADa%20coordinar%20una%20clase%20de%20prueba%20de%20Fit%20Kid%20en%20Madrid." target="_blank" rel="noopener noreferrer" class="font-serif text-2xl sm:text-3xl text-white hover:text-auka-magenta transition-colors">
-                                    +34 674 92 19 53
-                                </a>
-                            </div>
-
-                            <div>
-                                <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-1">Correo Electrónico</p>
-                                <a href="mailto:clubauka@gmail.com" class="font-serif text-2xl sm:text-3xl text-white hover:text-auka-magenta transition-colors">
-                                    clubauka@gmail.com
-                                </a>
-                            </div>
-
-                            <div>
-                                <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-500 mb-1">Ubicación</p>
-                                <p class="font-serif text-2xl text-neutral-200">Madrid, España</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Formulario Minimalista con Botón Liquid Glass -->
-                    <div class="lg:col-span-7 p-8 sm:p-12 rounded-2xl bg-auka-obsidian border border-white/10">
-                        <form id="auka-contact-form" name="club-auka-clase-prueba" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6">
-                            <input type="hidden" name="form-name" value="club-auka-clase-prueba">
-                            <p class="hidden">
-                                <label>No completar: <input name="bot-field"></label>
-                            </p>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <div>
-                                    <label for="nombre" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Nombre *</label>
-                                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" class="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/15 text-white placeholder-neutral-600 focus:border-auka-magenta focus:outline-none transition-colors text-sm">
-                                </div>
-                                <div>
-                                    <label for="apellido" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Apellido *</label>
-                                    <input type="text" id="apellido" name="apellido" required placeholder="Tu apellido" class="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/15 text-white placeholder-neutral-600 focus:border-auka-magenta focus:outline-none transition-colors text-sm">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <div>
-                                    <label for="email" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Email *</label>
-                                    <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com" class="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/15 text-white placeholder-neutral-600 focus:border-auka-magenta focus:outline-none transition-colors text-sm">
-                                </div>
-                                <div>
-                                    <label for="telefono" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Teléfono / WhatsApp *</label>
-                                    <input type="tel" id="telefono" name="telefono" required placeholder="+34 600 000 000" class="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/15 text-white placeholder-neutral-600 focus:border-auka-magenta focus:outline-none transition-colors text-sm">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="programa" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Programa de interés *</label>
-                                <select id="programa" name="programa" required class="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/15 text-white focus:border-auka-magenta focus:outline-none transition-colors text-sm">
-                                    <option value="">Selecciona una opción...</option>
-                                    <option value="Fit Kid Formativo (Iniciación / Base)">Fit Kid Formativo (Iniciación / Base)</option>
-                                    <option value="Fit Kid Proyección (Avanzado)">Fit Kid Proyección (Avanzado)</option>
-                                    <option value="Core Gym (Preparación Física)">Core Gym (Preparación Física)</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label for="mensaje" class="block text-[11px] uppercase tracking-[0.18em] text-neutral-400 mb-2">Mensaje (Edad de la alumna o consulta)</label>
-                                <textarea id="mensaje" name="mensaje" rows="3" placeholder="Indícanos la edad de tu hija o cualquier consulta..." class="w-full px-4 py-3.5 rounded-xl bg-[#111111] border border-white/15 text-white placeholder-neutral-600 focus:border-auka-magenta focus:outline-none transition-colors text-sm"></textarea>
-                            </div>
-
-                            <button type="submit" class="liquid-glass-btn w-full py-4 px-6 rounded-xl text-xs uppercase tracking-[0.22em] font-medium text-white">
-                                Enviar Solicitud
-                            </button>
-                        </form>
-
-                        <!-- Confirmación Visual sin alert() -->
-                        <div id="form-success" class="hidden mt-6 p-5 rounded-xl bg-white/5 border border-auka-magenta/50 text-white">
-                            <p class="font-serif text-2xl text-auka-magenta">Solicitud recibida</p>
-                            <p class="text-sm text-neutral-300 font-light mt-1">
-                                Gracias por contactar con <strong>Club Auka</strong>. Nos pondremos en contacto contigo muy pronto para coordinar la clase de prueba en Madrid.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER EDITORIAL -->
-    <footer class="bg-[#111111] text-neutral-500 py-14 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-8 border-b border-white/10">
-                <div class="flex items-center gap-4">
-                    <img 
-                        src="https://static.wixstatic.com/media/b27f5e_fa5faac4dae4471987a7ee47ec2bdb92~mv2.png" 
-                        alt="Logo Club Auka" 
-                        class="h-11 w-auto object-contain"
-                        onerror="this.style.display='none';"
-                    >
-                    <span class="font-serif text-2xl text-white">Club Auka <span class="italic text-neutral-400">· Fit Kid Madrid</span></span>
-                </div>
-
-                <div class="flex flex-wrap justify-center gap-8 text-xs uppercase tracking-[0.16em]">
-                    <a href="mailto:clubauka@gmail.com" class="hover:text-white transition-colors">clubauka@gmail.com</a>
-                    <a href="https://wa.me/34674921953" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+34 674 92 19 53</a>
-                    <a href="https://profmarianelalagun.wixsite.com/clubauka" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Sitio Oficial</a>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] uppercase tracking-[0.18em]">
-                <p>© <span id="year"></span> Club Auka · Fit Kid Madrid</p>
-                <p>Entrenar es aprender · Madrid, España</p>
-            </div>
+    <!-- SLIDE 3 -->
+    <article class="slide" data-nombre="Carácter">
+      <div class="slide__foto">
+        <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1800&q=85"
+             alt="Danza acrobática y control postural en Club Auka">
+      </div>
+      <div class="slide__contenido">
+        <h2 class="slide__titulo">
+          <span>Carácter es</span>
+          <span>hábito</span>
+        </h2>
+        <p class="slide__texto">Fortaleza física e interior, disciplina y sentido de pertenencia desde iniciación hasta proyección.</p>
+        <div class="slide__acciones">
+          <a class="btn" href="#contacto">Reservar valoración</a>
+          <a class="enlace" href="#comunidad">Ver galería</a>
         </div>
-    </footer>
+      </div>
+    </article>
 
-    <!-- Botón Flotante Liquid Glass WhatsApp -->
-    <a href="https://wa.me/34674921953?text=Hola%20Club%20Auka,%20quiero%20informaci%C3%B3n%20sobre%20las%20clases%20de%20Fit%20Kid%20en%20Madrid." 
-       target="_blank" 
-       rel="noopener noreferrer"
-       aria-label="WhatsApp Club Auka"
-       class="liquid-glass-btn fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-xl text-xs uppercase tracking-[0.16em] text-white">
-        <span class="w-2 h-2 rounded-full bg-auka-magenta animate-pulse"></span>
-        <span>WhatsApp</span>
-    </a>
+  </div>
 
-    <!-- Interactividad JavaScript & Modulación Dinámica Liquid Glass en Scroll -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const yearEl = document.getElementById('year');
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
+  <div class="hero__controles">
+    <div class="hero__pestanas"></div>
+    <button class="hero__pausa" type="button">Pausar</button>
+  </div>
+</section>
+<!-- FIN DEL HERO -->
 
-            // Menú móvil
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('icon-open');
-            const iconClose = document.getElementById('icon-close');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+<div class="cinta" aria-hidden="true">
+  <div class="cinta__pista">
+    <div class="cinta__grupo">
+      <span>Gimnasia rítmica</span><span>artística</span><span>Acrobacia</span><span>baile</span>
+    </div>
+  </div>
+</div>
 
-            function toggleMenu() {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                mobileMenu.classList.toggle('hidden');
-                iconOpen.classList.toggle('hidden', !isHidden);
-                iconClose.classList.toggle('hidden', isHidden);
-                menuBtn.setAttribute('aria-expanded', String(isHidden));
-            }
+<section class="disciplina claro contenedor" id="disciplina">
+  <h2 class="titulo" data-reveal="lineas">
+    <span>¿Qué es el</span>
+    <span>Fit Kid?</span>
+  </h2>
+  <p class="manifiesto" data-leer>Una disciplina deportiva y formativa que fusiona la técnica de la gimnasia rítmica y artística, la fuerza de la acrobacia y la expresión del baile.</p>
+  <p class="entradilla" data-reveal="sube">En AUKA lo entendemos como un espacio estructurado donde el movimiento consciente se convierte en herramienta de desarrollo físico y personal.</p>
+</section>
 
-            if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
-                });
-            });
+<section class="pilares" aria-label="Pilares de la disciplina">
+  <div class="pilares__fijo">
+    <div class="pilares__pista">
+      <article class="pilar" data-reveal="foto">
+        <div class="foto"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80" alt="Grupo entrenando técnica en sala" loading="lazy"></div>
+        <div><h3>Técnica integral</h3><p>Fusión precisa de gimnasia rítmica, artística y acrobacia para alcanzar un control corporal absoluto.</p></div>
+      </article>
+      <article class="pilar" data-reveal="foto">
+        <div class="foto"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=80" alt="Trabajo de fuerza y control corporal" loading="lazy"></div>
+        <div><h3>Fuerza y control</h3><p>Desarrollo progresivo de potencia física, flexibilidad activa y coordinación para cada elemento acrobático.</p></div>
+      </article>
+      <article class="pilar" data-reveal="foto">
+        <div class="foto"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1200&q=80" alt="Práctica constante de expresión corporal" loading="lazy"></div>
+        <div><h3>Hábito y disciplina</h3><p>Construcción de la constancia y el compromiso con el propio proceso de aprendizaje.</p></div>
+      </article>
+      <article class="pilar" data-reveal="foto">
+        <div class="foto"><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1000&q=80" alt="Baile y confianza escénica" loading="lazy"></div>
+        <div><h3>Confianza y autonomía</h3><p>Superación de retos personales que fortalece la autoestima dentro y fuera de la sala.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-            // Modulación dinámica de la ondulación Liquid Glass al hacer scroll
-            const navWave = document.getElementById('nav-wave');
-            let ticking = false;
-            window.addEventListener('scroll', () => {
-                if (!ticking && navWave) {
-                    window.requestAnimationFrame(() => {
-                        const scrollY = window.scrollY || 0;
-                        const freqX = (0.008 + Math.sin(scrollY * 0.007) * 0.0035).toFixed(4);
-                        const freqY = (0.048 + Math.cos(scrollY * 0.007) * 0.014).toFixed(4);
-                        navWave.setAttribute('baseFrequency', `${freqX} ${freqY}`);
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            }, { passive: true });
+<section class="marca" aria-label="Qué significa AUKA">
+  <div class="marca__fijo">
+    <div class="marca__ventana">
+      <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy">
+    </div>
+    <p class="marca__palabra" aria-hidden="true"><span>AU</span><span>KA</span></p>
+    <div class="marca__significado">
+      <strong>AUKA significa “guerrero”</strong>
+      <p>La fortaleza que se construye a través del movimiento consciente, la disciplina y el respeto.</p>
+    </div>
+  </div>
+</section>
 
-            // Reflejo especular dinámico que sigue el puntero en los botones Liquid Glass
-            document.querySelectorAll('.liquid-glass-btn, .liquid-glass-btn-light').forEach(btn => {
-                btn.addEventListener('pointermove', (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    const x = ((e.clientX - rect.left) / rect.width) * 100;
-                    const y = ((e.clientY - rect.top) / rect.height) * 100;
-                    btn.style.setProperty('--mx', `${x}%`);
-                    btn.style.setProperty('--my', `${y}%`);
-                });
-            });
+<section class="filosofia contenedor" id="filosofia">
+  <h2 class="titulo" data-reveal="lineas">
+    <span>Por qué elegir</span>
+    <span>Club Auka</span>
+  </h2>
+  <div class="filosofia__rejilla">
+    <div>
+      <div class="visor">
+        <div class="foto es-vista"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"></div>
+        <div class="foto"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"></div>
+        <div class="foto"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"></div>
+        <div class="foto"><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"></div>
+        <p class="visor__frase cursiva">“El hábito forma el carácter.”</p>
+      </div>
+    </div>
+    <!-- data-foto = número de la foto del visor (0, 1, 2, 3) -->
+    <div>
+      <article class="razon es-actual" data-foto="0"><h3>Entrenamiento con propósito</h3><p>No realizamos actividades recreativas aisladas; cada clase cuenta con planificación técnica, intención y evolución real.</p></article>
+      <article class="razon" data-foto="1"><h3>Formación técnica integral</h3><p>Combinamos con método elementos de gimnasia rítmica, gimnasia artística, acrobacias, entrenamiento aeróbico y expresión corporal.</p></article>
+      <article class="razon" data-foto="2"><h3>Desarrollo de carácter</h3><p>Fomentamos la disciplina, la constancia y el compromiso como herramientas para la autonomía y la confianza personal.</p></article>
+      <article class="razon" data-foto="3"><h3>Identidad y comunidad</h3><p>Promovemos una cultura deportiva basada en el respeto mutuo, la fortaleza interior y el sentido de pertenencia.</p></article>
+      <article class="razon" data-foto="1"><h3>Proyección profesional</h3><p>Camino de crecimiento para grupos avanzados, con posibilidades de perfeccionamiento e intercambio a nivel internacional.</p></article>
+      <article class="razon" data-foto="0"><h3>Equilibrio real</h3><p>Balanceamos el rigor técnico y el perfil profesional de la enseñanza con el disfrute genuino de cada entrenamiento.</p></article>
+    </div>
+  </div>
+</section>
 
-            // Hero Carrusel con flechas, cambio sincronizado de contenido y zoom in sutil
-            const slides = document.querySelectorAll('.hero-slide');
-            const copies = document.querySelectorAll('.hero-copy');
-            const dots = document.querySelectorAll('.hero-dot');
-            let currentSlide = 0;
-            let slideTimer;
-            let leaveTimeout;
+<section class="programas claro contenedor" id="programas">
+  <div class="programas__cabeza">
+    <h2 class="titulo" data-reveal="lineas">
+      <span>Programas</span>
+      <span>y Core Gym</span>
+    </h2>
+    <p class="entradilla" data-reveal="sube">Formación por niveles, desde la primera clase hasta la tecnificación.</p>
+  </div>
 
-            function showSlide(index) {
-                if (!slides.length) return;
-                const prevIndex = currentSlide;
-                currentSlide = (index + slides.length) % slides.length;
+  <div class="programas__pila">
+    <article class="programa">
+      <div class="programa__info">
+        <div>
+          <p class="programa__nivel">Nivel 1, iniciación y base</p>
+          <h3>Fit Kid Formativo</h3>
+          <p>Para niñas que comienzan desde cero o con base previa. Trabajamos postura, flexibilidad activa, ritmo y primeras acrobacias de forma segura.</p>
+        </div>
+        <ul><li>Sin experiencia previa necesaria</li><li>Grupos organizados por edad</li><li>Progresión técnica paso a paso</li></ul>
+        <a class="btn btn--oscuro" href="#contacto" data-programa="Fit Kid Formativo (Iniciación / Base)">Solicitar clase de prueba</a>
+      </div>
+      <div class="foto"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80" alt="Clase de iniciación" loading="lazy"></div>
+    </article>
 
-                clearTimeout(leaveTimeout);
+    <article class="programa programa--magenta">
+      <div class="programa__info">
+        <div>
+          <p class="programa__nivel">Nivel 2, tecnificación</p>
+          <h3>Fit Kid Proyección</h3>
+          <p>Perfeccionamiento de saltos, giros, elementos acrobáticos complejos y montaje coreográfico con proyección e intercambio deportivo.</p>
+        </div>
+        <ul><li>Planificación técnica individualizada</li><li>Dirección de la profe Marianela</li><li>Posibilidad de intercambio internacional</li></ul>
+        <a class="btn" href="#contacto" data-programa="Fit Kid Proyección (Avanzado)">Solicitar valoración</a>
+      </div>
+      <div class="foto"><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1200&q=80" alt="Grupo avanzado ensayando coreografía" loading="lazy"></div>
+    </article>
 
-                slides.forEach((slide, i) => {
-                    slide.classList.remove('is-leaving');
-                    if (i === currentSlide) {
-                        // Reiniciar la animación de zoom sincronizada desde 0% en el instante de entrada
-                        const img = slide.querySelector('.hero-slide-img');
-                        if (img) {
-                            img.style.animation = 'none';
-                            void img.offsetWidth;
-                            img.style.animation = '';
-                        }
-                        slide.classList.add('is-active');
-                    } else if (i === prevIndex && prevIndex !== currentSlide) {
-                        slide.classList.remove('is-active');
-                        slide.classList.add('is-leaving');
-                    } else {
-                        slide.classList.remove('is-active');
-                    }
-                });
+    <article class="programa programa--oscuro">
+      <div class="programa__info">
+        <div>
+          <p class="programa__nivel">Complemento de preparación física</p>
+          <h3>Core Gym</h3>
+          <p>Entrenamiento específico de fuerza central, estabilidad, movilidad articular y control postural para potenciar el rendimiento corporal.</p>
+        </div>
+        <ul><li>Fortalecimiento profundo y preventivo</li><li>Mejora de equilibrio y potencia</li><li>Sesiones estructuradas</li></ul>
+        <a class="btn btn--magenta" href="#contacto" data-programa="Core Gym (Preparación Física)">Consultar horarios</a>
+      </div>
+      <div class="foto"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80" alt="Sesión de fuerza y estabilidad" loading="lazy"></div>
+    </article>
+  </div>
+</section>
 
-                leaveTimeout = setTimeout(() => {
-                    slides.forEach(s => s.classList.remove('is-leaving'));
-                }, 1150);
+<section class="comunidad contenedor" id="comunidad">
+  <div class="comunidad__cabeza">
+    <h2 class="titulo" data-reveal="lineas">
+      <span>Fuerza, precisión</span>
+      <span>y dedicación</span>
+    </h2>
+    <p class="entradilla" data-reveal="sube">Nuestra galería captura la esencia de AUKA: desde el movimiento consciente hasta los logros compartidos en cada sesión.</p>
+  </div>
+  <!-- Galería: cambia aquí fotos y pies -->
+  <div class="mosaico">
+    <figure data-reveal="foto"><div class="foto"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=85" alt="Entrenamiento de fuerza y flexibilidad" loading="lazy"></div><figcaption><strong>Control y flexibilidad</strong>Progresión técnica en sala</figcaption></figure>
+    <figure data-reveal="foto"><div class="foto"><img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=800&q=85" alt="Expresión artística y baile" loading="lazy"></div><figcaption><strong>Expresión y ritmo</strong>Comunidad Club Auka</figcaption></figure>
+    <figure data-reveal="foto"><div class="foto"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=85" alt="Movimiento consciente" loading="lazy"></div><figcaption><strong>Movimiento consciente</strong>Cada gesto, con intención</figcaption></figure>
+    <figure data-reveal="foto"><div class="foto"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=85" alt="Grupo en una sesión" loading="lazy"></div><figcaption><strong>Logros compartidos</strong>Aprender en equipo</figcaption></figure>
+  </div>
+</section>
 
-                copies.forEach((copy, i) => {
-                    if (i === currentSlide) {
-                        copy.classList.remove('is-active');
-                        void copy.offsetWidth;
-                        copy.classList.add('is-active');
-                    } else {
-                        copy.classList.remove('is-active');
-                    }
-                });
+<section class="testimonio contenedor" aria-label="Opinión de una familia">
+  <blockquote>
+    <p data-leer>“Mi hija está feliz con esta disciplina en la que aprende y disfruta; sin duda, la profe Marianela hace posible el aprendizaje y diversión.”</p>
+    <footer>Luis Miguel Mesa Hontoria, familia Club Auka</footer>
+  </blockquote>
+</section>
 
-                dots.forEach((dot, i) => {
-                    if (i === currentSlide) {
-                        dot.classList.remove('w-3', 'bg-white/30');
-                        dot.classList.add('w-6', 'bg-auka-magenta');
-                    } else {
-                        dot.classList.remove('w-6', 'bg-auka-magenta');
-                        dot.classList.add('w-3', 'bg-white/30');
-                    }
-                });
-            }
+<section class="contacto claro contenedor" id="contacto">
+  <h2 class="titulo" data-reveal="lineas">
+    <span>Ven a una</span>
+    <span>clase de prueba</span>
+  </h2>
+  <div class="contacto__rejilla">
+    <div>
+      <p class="entradilla" data-reveal="sube">Resolvemos tus dudas sobre niveles, horarios y metodología. Escríbenos y ven a vivir la experiencia Fit Kid.</p>
+      <ul class="datos">
+        <li><small>Teléfono y WhatsApp</small><a href="https://wa.me/34674921953?text=Hola%20Club%20Auka,%20me%20gustar%C3%ADa%20coordinar%20una%20clase%20de%20prueba%20de%20Fit%20Kid%20en%20Madrid." target="_blank" rel="noopener">+34 674 92 19 53</a></li>
+        <li><small>Correo electrónico</small><a href="mailto:clubauka@gmail.com">clubauka@gmail.com</a></li>
+        <li><small>Ubicación</small><strong>Madrid, España</strong></li>
+      </ul>
+    </div>
 
-            function resetSlideTimer() {
-                clearInterval(slideTimer);
-                slideTimer = setInterval(() => showSlide(currentSlide + 1), 7000);
-            }
+    <div>
+      <form class="formulario" id="formulario" name="club-auka-clase-prueba" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="club-auka-clase-prueba">
+        <p hidden><label>No completar: <input name="bot-field"></label></p>
+        <div class="campo"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" autocomplete="given-name" required></div>
+        <div class="campo"><label for="apellido">Apellido *</label><input id="apellido" name="apellido" autocomplete="family-name" required></div>
+        <div class="campo"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+        <div class="campo"><label for="telefono">Teléfono o WhatsApp *</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" required></div>
+        <div class="campo campo--ancho">
+          <label for="programa">Programa de interés *</label>
+          <select id="programa" name="programa" required>
+            <option value="">Selecciona una opción</option>
+            <option>Fit Kid Formativo (Iniciación / Base)</option>
+            <option>Fit Kid Proyección (Avanzado)</option>
+            <option>Core Gym (Preparación Física)</option>
+          </select>
+        </div>
+        <div class="campo campo--ancho"><label for="mensaje">Edad de la alumna o consulta</label><textarea id="mensaje" name="mensaje" rows="3"></textarea></div>
+        <button class="btn btn--magenta" type="submit">Enviar solicitud</button>
+      </form>
+      <div class="aviso" id="aviso-ok" role="status" hidden><strong>Solicitud enviada.</strong> Te contactaremos pronto para coordinar la clase de prueba.</div>
+      <div class="aviso" id="aviso-error" role="alert" hidden><strong>No se ha podido enviar la solicitud.</strong> Inténtalo de nuevo o <a href="https://wa.me/34674921953" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</div>
+    </div>
+  </div>
+</section>
 
-            const prevBtns = [document.getElementById('hero-prev'), document.getElementById('hero-prev-mobile')];
-            const nextBtns = [document.getElementById('hero-next'), document.getElementById('hero-next-mobile')];
+</main>
 
-            prevBtns.forEach(btn => btn && btn.addEventListener('click', () => {
-                showSlide(currentSlide - 1);
-                resetSlideTimer();
-            }));
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__datos">
+      <a class="enlace" href="mailto:clubauka@gmail.com">clubauka@gmail.com</a>
+      <a class="enlace" href="https://wa.me/34674921953" target="_blank" rel="noopener">+34 674 92 19 53</a>
+      <a class="enlace" href="https://profmarianelalagun.wixsite.com/clubauka" target="_blank" rel="noopener">Sitio oficial</a>
+    </div>
+  </div>
+  <span class="pie__palabra" aria-hidden="true">Club Auka</span>
+  <div class="contenedor">
+    <div class="pie__legal">
+      <p>© <span id="anio"></span> Club Auka, Fit Kid Madrid</p>
+      <p>Entrenar es aprender</p>
+    </div>
+  </div>
+</footer>
 
-            nextBtns.forEach(btn => btn && btn.addEventListener('click', () => {
-                showSlide(currentSlide + 1);
-                resetSlideTimer();
-            }));
+<a class="btn btn--magenta whatsapp" href="https://wa.me/34674921953?text=Hola%20Club%20Auka,%20quiero%20informaci%C3%B3n%20sobre%20las%20clases%20de%20Fit%20Kid%20en%20Madrid." target="_blank" rel="noopener">WhatsApp</a>
 
-            dots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    const idx = parseInt(dot.getAttribute('data-slide-to'), 10);
-                    showSlide(idx);
-                    resetSlideTimer();
-                });
-            });
+<script>
+(() => {
+  'use strict';
 
-            // Soporte deslizamiento táctil (swipe) en móvil para el Hero
-            let touchStartX = 0;
-            const heroSection = document.getElementById('inicio');
-            if (heroSection) {
-                heroSection.addEventListener('touchstart', e => {
-                    touchStartX = e.changedTouches[0].screenX;
-                }, { passive: true });
-                heroSection.addEventListener('touchend', e => {
-                    const diff = e.changedTouches[0].screenX - touchStartX;
-                    if (Math.abs(diff) > 45) {
-                        showSlide(diff > 0 ? currentSlide - 1 : currentSlide + 1);
-                        resetSlideTimer();
-                    }
-                }, { passive: true });
-            }
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+  const limitar = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 
-            resetSlideTimer();
+  $('#anio').textContent = new Date().getFullYear();
 
-            // Filtro de programas
-            const tabs = document.querySelectorAll('.program-tab');
-            const cards = document.querySelectorAll('.program-card');
+  /* --- Logo: texto de respaldo si la imagen no carga --- */
+  const logo = $('.logo img');
+  const logoRoto = () => { logo.hidden = true; $('.logo__texto').hidden = false; };
+  logo.addEventListener('error', logoRoto);
+  if (logo.complete && !logo.naturalWidth) logoRoto();
 
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const filter = tab.getAttribute('data-filter');
-                    tabs.forEach(t => {
-                        t.classList.remove('bg-[#111111]', 'text-white');
-                        t.classList.add('border', 'border-neutral-300', 'text-neutral-700');
-                    });
-                    tab.classList.remove('border', 'border-neutral-300', 'text-neutral-700');
-                    tab.classList.add('bg-[#111111]', 'text-white');
+  /* --- Efecto "rueda" en botones y navegación --- */
+  $$('.btn, .nav .rueda').forEach(el => {
+    const texto = el.textContent.trim();
+    const interior = document.createElement('span');
+    interior.textContent = texto;
+    interior.dataset.texto = texto;
+    if (el.classList.contains('rueda')) {
+      el.replaceChildren(interior);
+    } else {
+      const caja = document.createElement('span');
+      caja.className = 'rueda';
+      caja.append(interior);
+      el.replaceChildren(caja);
+    }
+    el.setAttribute('aria-label', texto);
+  });
 
-                    cards.forEach(card => {
-                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                            card.classList.remove('hidden');
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    });
-                });
-            });
+  /* --- Envuelve cada línea de un título para animarla --- */
+  const prepararLineas = titulo => {
+    $$(':scope > span:not(.solo-lectores)', titulo).forEach((linea, i) => {
+      const interior = document.createElement('span');
+      interior.append(...linea.childNodes);
+      linea.append(interior);
+      linea.classList.add('linea');
+      linea.style.setProperty('--i', i);
+    });
+  };
+  $$('.slide__titulo, [data-reveal="lineas"]').forEach(prepararLineas);
 
-            // Autoseleccionar programa
-            const selectBtns = document.querySelectorAll('.select-program-btn');
-            const programSelect = document.getElementById('programa');
-            selectBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const prog = btn.getAttribute('data-program');
-                    if (programSelect && prog) programSelect.value = prog;
-                });
-            });
+  /* --- Menú móvil --- */
+  const cabecera = $('.cabecera');
+  const menu = $('#menu');
+  const botonMenu = $('.cabecera__menu');
+  const abrirMenu = abrir => {
+    menu.classList.toggle('es-abierto', abrir);
+    botonMenu.setAttribute('aria-expanded', abrir);
+    botonMenu.textContent = abrir ? 'Cerrar' : 'Menú';
+    document.body.style.overflow = abrir ? 'hidden' : '';
+    $('main').inert = $('.pie').inert = abrir;
+    cabecera.classList.remove('es-oculta');
+  };
+  botonMenu.addEventListener('click', () => abrirMenu(!menu.classList.contains('es-abierto')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) abrirMenu(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('es-abierto')) { abrirMenu(false); botonMenu.focus(); }
+  });
+  matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) abrirMenu(false); });
 
-            // Envío compatible con Netlify Forms
-            const form = document.getElementById('auka-contact-form');
-            const successBox = document.getElementById('form-success');
+  /* --- Hero: carrusel --- */
+  const hero = $('.hero');
+  const slides = $$('.slide', hero);
+  const pestanas = $('.hero__pestanas');
+  const botonPausa = $('.hero__pausa');
+  let actual = -1;
+  let pausadoPorUsuario = false;
+  let fueraDeVista = false;
 
-            if (form) {
-                form.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const formData = new FormData(form);
-                    try {
-                        await fetch('/', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                            body: new URLSearchParams(formData).toString()
-                        });
-                    } catch (err) {
-                        console.info('Modo vista previa local:', err);
-                    } finally {
-                        form.reset();
-                        successBox.classList.remove('hidden');
-                        successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
-                });
-            }
-        });
-    </script>
+  hero.style.setProperty('--duracion', `${Number(hero.dataset.duracion) || 7}s`);
+
+  slides.forEach((slide, i) => {
+    const img = $('img', slide);
+    if (img.dataset.encuadre) img.style.objectPosition = img.dataset.encuadre;
+    if (i > 0) img.loading = 'lazy';
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'pestana';
+    const nombre = document.createElement('span');
+    nombre.textContent = slide.dataset.nombre || `Imagen ${i + 1}`;
+    boton.append(nombre);
+    boton.addEventListener('click', () => mostrar(i));
+    pestanas.append(boton);
+  });
+
+  function mostrar(indice) {
+    const siguiente = (indice + slides.length) % slides.length;
+    if (siguiente === actual) return;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('es-saliente', i === actual);
+      slide.classList.toggle('es-activa', i === siguiente);
+      slide.inert = i !== siguiente;
+    });
+    [...pestanas.children].forEach((p, i) => p.setAttribute('aria-current', i === siguiente));
+    actual = siguiente;
+  }
+
+  const actualizarPausa = () => hero.classList.toggle('en-pausa', pausadoPorUsuario || fueraDeVista);
+  botonPausa.addEventListener('click', () => {
+    pausadoPorUsuario = !pausadoPorUsuario;
+    botonPausa.textContent = pausadoPorUsuario ? 'Reanudar' : 'Pausar';
+    actualizarPausa();
+  });
+  new IntersectionObserver(([e]) => { fueraDeVista = e.intersectionRatio < .35; actualizarPausa(); }, { threshold: [0, .35] }).observe(hero);
+  /* la barra de progreso marca el ritmo: al terminar, pasa a la siguiente */
+  pestanas.addEventListener('animationend', () => mostrar(actual + 1));
+  if (sinMovimiento.matches || slides.length < 2) botonPausa.hidden = true;
+  if (slides.length < 2) pestanas.hidden = true;
+
+  let toque = null;
+  hero.addEventListener('touchstart', e => { toque = e.changedTouches[0]; }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    if (!toque) return;
+    const dx = e.changedTouches[0].clientX - toque.clientX;
+    const dy = e.changedTouches[0].clientY - toque.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  requestAnimationFrame(() => requestAnimationFrame(() => mostrar(0)));
+
+  /* --- Reveals al entrar en pantalla --- */
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('es-visible');
+      observador.unobserve(e.target);
+    });
+  }, { threshold: .12 });
+  $$('[data-reveal]').forEach(el => observador.observe(el));
+
+  /* --- Texto que se ilumina palabra a palabra --- */
+  const textos = $$('[data-leer]').map(el => {
+    const palabras = el.textContent.trim().split(/\s+/);
+    el.replaceChildren(...palabras.flatMap(p => {
+      const s = document.createElement('span');
+      s.className = 'palabra';
+      s.textContent = p;
+      return [s, ' '];
+    }));
+    return { el, palabras: $$('.palabra', el) };
+  });
+
+  /* --- Cinta: duplica el contenido hasta cubrir la pantalla --- */
+  const pistaCinta = $('.cinta__pista');
+  const grupoCinta = $('.cinta__grupo');
+  for (let i = 0; i < 3; i++) pistaCinta.append(grupoCinta.cloneNode(true));
+
+  /* --- Sección horizontal --- */
+  const pilares = $('.pilares');
+  const pistaPilares = $('.pilares__pista');
+  const medir = () => {
+    const horizontal = matchMedia('(min-width: 961px) and (min-height: 600px)').matches && !sinMovimiento.matches;
+    pilares.classList.toggle('es-horizontal', horizontal);
+    if (horizontal) {
+      pilares.style.setProperty('--recorrido', `${Math.max(0, pistaPilares.scrollWidth - document.documentElement.clientWidth)}px`);
+    } else {
+      pilares.style.setProperty('--p', .5);
+    }
+  };
+
+  /* --- Motor de scroll: cada efecto recibe un progreso de 0 a 1 --- */
+  const marca = $('.marca');
+  const palabraPie = $('.pie__palabra');
+  const figuras = $$('.mosaico figure');
+  const programas = $$('.programa');
+  const razones = $$('.razon');
+  const fotosVisor = $$('.visor .foto');
+  const barra = $('.barra');
+  programas.forEach((p, i) => p.style.setProperty('--orden', i));
+
+  let suave = scrollY;
+  let anterior = scrollY;
+  let posCinta = 0;
+
+  const fijar = (el, v) => el.style.setProperty('--p', v.toFixed(4));
+
+  function pintar() {
+    const y = scrollY;
+    const alto = innerHeight;
+    const quieto = sinMovimiento.matches;
+    suave += (y - suave) * (quieto ? 1 : .11);
+    if (Math.abs(y - suave) < .3) suave = y;
+    const retraso = y - suave;
+    const caja = el => { const r = el.getBoundingClientRect(); return { top: r.top + retraso, height: r.height }; };
+
+    const total = document.documentElement.scrollHeight - alto;
+    barra.style.transform = `scaleX(${total > 0 ? limitar(y / total) : 0})`;
+
+    /* cabecera: se esconde al bajar y vuelve al subir */
+    cabecera.classList.toggle('es-solida', y > 40 && !menu.classList.contains('es-abierto'));
+    if (Math.abs(y - anterior) > 4) {
+      cabecera.classList.toggle('es-oculta', y > anterior && y > alto * .6 && !menu.classList.contains('es-abierto'));
+    }
+
+    if (!quieto) {
+      fijar(hero, limitar(suave / hero.offsetHeight));
+
+      if (pilares.classList.contains('es-horizontal')) {
+        const r = caja(pilares);
+        fijar(pilares, limitar(-r.top / (r.height - alto)));
+      }
+
+      const m = caja(marca);
+      fijar(marca, limitar(-m.top / (m.height - alto)));
+
+      figuras.forEach(f => {
+        /* offsetTop evita que el propio desplazamiento altere la medida */
+        const top = f.parentElement.getBoundingClientRect().top + f.offsetTop - f.parentElement.offsetTop + retraso;
+        fijar(f, limitar((alto - top) / (alto + f.offsetHeight)));
+      });
+
+      /* cada tarjeta encoge cuando la siguiente la va tapando */
+      programas.forEach((p, i) => {
+        const sig = programas[i + 1];
+        if (!sig) return;
+        const s = limitar(1 - (sig.getBoundingClientRect().top + retraso - 130) / (alto * .6));
+        p.style.setProperty('--s', s.toFixed(4));
+      });
+
+      const pie = caja(palabraPie);
+      fijar(palabraPie, limitar((alto - pie.top) / (pie.height + 120)));
+
+      posCinta = (posCinta + .5 + Math.min(Math.abs(y - suave) * .06, 14)) % (grupoCinta.offsetWidth || 1);
+      pistaCinta.style.transform = `translate3d(${-posCinta}px,0,0)`;
+    }
+
+    textos.forEach(({ el, palabras }) => {
+      const r = el.getBoundingClientRect();
+      const avance = limitar((alto * .85 - r.top) / (r.height + alto * .3));
+      const n = quieto ? palabras.length : Math.round(avance * palabras.length);
+      palabras.forEach((p, i) => p.classList.toggle('es-leida', i < n));
+    });
+
+    /* filosofía: la razón más cercana al centro manda la foto */
+    let elegida = razones[0];
+    let distancia = Infinity;
+    razones.forEach(r => {
+      const b = r.getBoundingClientRect();
+      const d = Math.abs(b.top + b.height / 2 - alto / 2);
+      if (d < distancia) { distancia = d; elegida = r; }
+    });
+    razones.forEach(r => r.classList.toggle('es-actual', r === elegida));
+    fotosVisor.forEach((f, i) => f.classList.toggle('es-vista', i === Number(elegida.dataset.foto)));
+
+    anterior = y;
+    requestAnimationFrame(pintar);
+  }
+
+  addEventListener('resize', medir);
+  addEventListener('load', medir);
+  document.fonts?.ready.then(medir);
+  medir();
+  requestAnimationFrame(pintar);
+
+  /* la cabecera reaparece al navegar con teclado */
+  cabecera.addEventListener('focusin', () => cabecera.classList.remove('es-oculta'));
+
+  /* --- Preselección de programa --- */
+  $$('[data-programa]').forEach(a => a.addEventListener('click', () => { $('#programa').value = a.dataset.programa; }));
+
+  /* --- Formulario (Netlify Forms) --- */
+  const formulario = $('#formulario');
+  formulario.addEventListener('submit', async e => {
+    e.preventDefault();
+    const boton = $('button[type="submit"]', formulario);
+    const ok = $('#aviso-ok');
+    const error = $('#aviso-error');
+    ok.hidden = error.hidden = true;
+    boton.disabled = true;
+    try {
+      const respuesta = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(formulario)).toString()
+      });
+      if (!respuesta.ok) throw new Error(respuesta.status);
+      formulario.reset();
+      ok.hidden = false;
+    } catch {
+      error.hidden = false;
+    } finally {
+      boton.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
